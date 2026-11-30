@@ -4,7 +4,12 @@
     200,
     206,
     403,
+    429,
+    500,
     501,
+    502,
+    503,
+    504,
     999
   ],
   "replacementPatterns": [
@@ -31,5 +36,8 @@
       "pattern": "^https://gateway.ipfs.io/"
     }
   ],
-  "retryOn429": true
+  "retryOn429": true,
+  "retryCount": 5,
+  "fallbackRetryDelay": "15s",
+  "timeout": "20s"
 }
