@@ -16,8 +16,6 @@ jobs:
 
       - name: Run Markdown link check
         uses: gaurav-nelson/github-action-markdown-link-check@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           config-file: '.github/linters/mlc_config.json'
           use-quiet-mode: 'yes'

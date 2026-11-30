@@ -33,14 +33,6 @@
       "pattern": "^https://gateway.ipfs.io/"
     }
   ],
-  "httpHeaders": [
-    {
-      "urls": ["https://github.com", "https://raw.githubusercontent.com"],
-      "headers": {
-        "Authorization": "Bearer ${GITHUB_TOKEN}"
-      }
-    }
-  ],
   "retryOn429": true,
   "retryCount": 5,
   "fallbackRetryDelay": "15s",
