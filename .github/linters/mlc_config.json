@@ -4,7 +4,9 @@
     200,
     206,
     403,
+    429,
     501,
+    503,
     999
   ],
   "replacementPatterns": [
@@ -31,5 +33,16 @@
       "pattern": "^https://gateway.ipfs.io/"
     }
   ],
-  "retryOn429": true
+  "httpHeaders": [
+    {
+      "urls": ["https://github.com", "https://raw.githubusercontent.com"],
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    }
+  ],
+  "retryOn429": true,
+  "retryCount": 5,
+  "fallbackRetryDelay": "15s",
+  "timeout": "20s"
 }
