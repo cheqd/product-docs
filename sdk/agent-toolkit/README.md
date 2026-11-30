@@ -4,13 +4,13 @@ description: >-
   protocols — A2A and AP2 — built on did:cheqd.
 ---
 
-# 🤖 Agent Identity (A2A / AP2)
+# 🤖 Agent Toolkit (A2A / AP2)
 
 > **Beta — not yet externally reviewed.** The packages below are published and usable, but have not had an independent security review, and the API may still change. See each package's README for current status before depending on it in production.
 
 [`cheqd/agent-toolkit`](https://github.com/cheqd/agent-toolkit) binds `did:cheqd` identity directly into two agentic protocols, so that a message or a payment mandate between agents carries a verifiable, DID-anchored proof of who sent it — not just who an agent claims to be in its profile.
 
-This is a different layer to the [Trust Registries for AI Agents](../../getting-started/ai-agents/) above: a trust registry proves an agent is *accredited*; Agent Identity proves that *this specific message, right now* came from the key that accreditation points to.
+This is a different layer to the [Trust Registries for AI Agents](../../getting-started/ai-agents/) above: a trust registry proves an agent is *accredited*; Agent Toolkit proves that *this specific message, right now* came from the key that accreditation points to.
 
 ## Key Features
 
@@ -28,14 +28,14 @@ This is a different layer to the [Trust Registries for AI Agents](../../getting-
 
 ## Get started
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>TypeScript (npm)</strong></mark></td><td>Install the core identity package plus the A2A and/or AP2 binding you need, tagged <code>beta</code>.</td><td><a href="https://www.npmjs.com/package/@cheqd/agent-identity">https://www.npmjs.com/package/@cheqd/agent-identity</a></td></tr><tr><td><mark style="color:blue;"><strong>Python</strong></mark></td><td>Not on PyPI yet — install straight from the repository in the meantime.</td><td><a href="https://github.com/cheqd/agent-toolkit/tree/main/python/packages">https://github.com/cheqd/agent-toolkit/tree/main/python/packages</a></td></tr><tr><td><mark style="color:blue;"><strong>Design decisions</strong></mark></td><td>The full design-decision log and research behind this programme's choices.</td><td><a href="https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md">https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>TypeScript (npm)</strong></mark></td><td>Install the core identity package plus the A2A and/or AP2 binding you need, tagged <code>beta</code>.</td><td><a href="https://www.npmjs.com/package/@cheqd/agent-toolkit">https://www.npmjs.com/package/@cheqd/agent-toolkit</a></td></tr><tr><td><mark style="color:blue;"><strong>Python</strong></mark></td><td>Not on PyPI yet — install straight from the repository in the meantime.</td><td><a href="https://github.com/cheqd/agent-toolkit/tree/main/python/packages">https://github.com/cheqd/agent-toolkit/tree/main/python/packages</a></td></tr><tr><td><mark style="color:blue;"><strong>Design decisions</strong></mark></td><td>The full design-decision log and research behind this programme's choices.</td><td><a href="https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md">https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md</a></td></tr></tbody></table>
 
 ### Install (TypeScript)
 
 ```bash
-npm install @cheqd/agent-identity@beta
-npm install @cheqd/agent-identity-a2a@beta   # for A2A
-npm install @cheqd/agent-identity-ap2@beta   # for AP2
+npm install @cheqd/agent-toolkit@beta
+npm install @cheqd/agent-toolkit-a2a@beta   # for A2A
+npm install @cheqd/agent-toolkit-ap2@beta   # for AP2
 ```
 
 ### Install (Python)
@@ -43,12 +43,12 @@ npm install @cheqd/agent-identity-ap2@beta   # for AP2
 The Python port is feature-complete and cross-language conformant with the TypeScript packages (every tutorial below applies equally to both), but isn't on PyPI yet. Install it straight from the repository instead:
 
 ```bash
-pip install "cheqd-agent-identity @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/core"
-pip install "cheqd-agent-identity-a2a @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/a2a"   # for A2A
-pip install "cheqd-agent-identity-ap2 @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/ap2"   # for AP2
+pip install "cheqd-agent-toolkit @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/core"
+pip install "cheqd-agent-toolkit-a2a @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/a2a"   # for A2A
+pip install "cheqd-agent-toolkit-ap2 @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/ap2"   # for AP2
 ```
 
-Once the packages are on PyPI, this becomes a plain `pip install cheqd-agent-identity` — watch [the repository's releases](https://github.com/cheqd/agent-toolkit/releases) for that.
+Once the packages are on PyPI, this becomes a plain `pip install cheqd-agent-toolkit` — watch [the repository's releases](https://github.com/cheqd/agent-toolkit/releases) for that.
 
 ## Tutorials
 
@@ -58,13 +58,13 @@ Once the packages are on PyPI, this becomes a plain `pip install cheqd-agent-ide
 
 ## Architecture
 
-The core package (`@cheqd/agent-identity` / `cheqd-agent-identity`) handles DID resolution, reciprocal `did:web` ↔ `did:cheqd` linkage, DID-Linked Resource policy, credential status and key resolution. The A2A and AP2 bindings both depend on the core package and not on each other, so an AP2 integration never needs to install the A2A SDK, and vice versa.
+The core package (`@cheqd/agent-toolkit` / `cheqd-agent-toolkit`) handles DID resolution, reciprocal `did:web` ↔ `did:cheqd` linkage, DID-Linked Resource policy, credential status and key resolution. The A2A and AP2 bindings both depend on the core package and not on each other, so an AP2 integration never needs to install the A2A SDK, and vice versa.
 
 ## What this builds on
 
 No new cryptography is proposed here. The A2A binding's proof profile, its canonicalisation and its conformance vectors already exist upstream and are reused unchanged:
 
-* [**KYA-OS**](https://github.com/decentralized-identity/kya-os-mcp) (`@kya-os/mcp`) — the [DIF Trusted AI Agents Working Group](https://identity.foundation/working-groups/trusted-agents.html)'s reference implementation of the `org.kya-os/proof.v1` holder-of-key profile: RFC 8785 (JCS) canonicalisation, SHA-256 request binding, a detached JWS alongside an RFC 9421 HTTP Message Signature, and RFC 7638 `cnf` thumbprint fusion. `@cheqd/agent-identity-a2a` is a DID-anchored binding on top of KYA-OS, not a replacement for it — the signer, clock, nonce-cache and fetch providers used in the [setup](setup.md) and [A2A](a2a/sign-outgoing-requests.md) tutorials all come from `@kya-os/mcp` directly.
+* [**KYA-OS**](https://github.com/decentralized-identity/kya-os-mcp) (`@kya-os/mcp`) — the [DIF Trusted AI Agents Working Group](https://identity.foundation/working-groups/trusted-agents.html)'s reference implementation of the `org.kya-os/proof.v1` holder-of-key profile: RFC 8785 (JCS) canonicalisation, SHA-256 request binding, a detached JWS alongside an RFC 9421 HTTP Message Signature, and RFC 7638 `cnf` thumbprint fusion. `@cheqd/agent-toolkit-a2a` is a DID-anchored binding on top of KYA-OS, not a replacement for it — the signer, clock, nonce-cache and fetch providers used in the [setup](setup.md) and [A2A](a2a/sign-outgoing-requests.md) tutorials all come from `@kya-os/mcp` directly.
 * [**`@a2a-js/sdk`**](https://github.com/a2aproject/a2a-js) — the A2A protocol's own client/server SDK: `CallInterceptor` on the client, the `AgentExecutor` decorator on the server, `A2A-Extensions` header negotiation, and the pluggable key-resolution seam on `verifyAgentCardSignature`.
 
 ## Known gaps

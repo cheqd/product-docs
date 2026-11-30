@@ -4,7 +4,7 @@ description: Reject any A2A request without a verified, DID-anchored proof befor
 
 # A2A: Verify incoming requests
 
-> **Draft tutorial** — walks through `@cheqd/agent-identity-a2a`'s current, real API, the same code path the package's own cross-language conformance suite runs. Not yet externally reviewed; the API may change before a stable release.
+> **Draft tutorial** — walks through `@cheqd/agent-toolkit-a2a`'s current, real API, the same code path the package's own cross-language conformance suite runs. Not yet externally reviewed; the API may change before a stable release.
 
 This wraps an [A2A](https://github.com/a2aproject/A2A) server's request handler so that no request reaches your executor without a verified caller identity, and so the response proof covers the *final* result the client actually receives — not whatever the executor produced before the SDK's own event-merge and history trimming.
 
@@ -13,13 +13,13 @@ Verification itself is checked against [KYA-OS](https://github.com/decentralized
 ## Install
 
 ```bash
-npm install @cheqd/agent-identity-a2a@beta
+npm install @cheqd/agent-toolkit-a2a@beta
 ```
 
 ## 1. Build a user-builder that verifies the request proof
 
 ```typescript
-import { createVerifyingUserBuilder } from '@cheqd/agent-identity-a2a';
+import { createVerifyingUserBuilder } from '@cheqd/agent-toolkit-a2a';
 
 const userBuilder = createVerifyingUserBuilder({
   // Resolve the public key behind a given `kid` — see Setup.
@@ -35,7 +35,7 @@ const userBuilder = createVerifyingUserBuilder({
 ## 2. Wrap your request handler
 
 ```typescript
-import { withAgentIdentity } from '@cheqd/agent-identity-a2a';
+import { withAgentIdentity } from '@cheqd/agent-toolkit-a2a';
 import { DefaultRequestHandler, InMemoryTaskStore } from '@a2a-js/sdk/server';
 import { NodeCryptoProvider } from '@kya-os/mcp/providers';
 
