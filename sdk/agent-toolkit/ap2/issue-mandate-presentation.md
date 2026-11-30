@@ -4,21 +4,21 @@ description: Issue an Open Payment Mandate as a compact SD-JWT-VC, bound to a ho
 
 # AP2: Issue a mandate presentation
 
-> **Draft tutorial** — walks through `@cheqd/agent-identity-ap2`'s current, real API, the same wire format proven cross-language-conformant with the Python port in `conformance/cross-language-ap2-sd-jwt.mjs`. Not yet externally reviewed; the API may change before a stable release.
+> **Draft tutorial** — walks through `@cheqd/agent-toolkit-ap2`'s current, real API, the same wire format proven cross-language-conformant with the Python port in `conformance/cross-language-ap2-sd-jwt.mjs`. Not yet externally reviewed; the API may change before a stable release.
 
 An [AP2](https://github.com/google-agentic-commerce/AP2) Open Payment Mandate is issued as an SD-JWT-VC, then presented joined with a Key Binding JWT that proves the holder controls the key the mandate's `cnf` names, and binds the presentation to a specific transaction. This package supplies the hashing and `cnf`-verification pieces; the SD-JWT-VC construction itself uses [`@sd-jwt/core`](https://github.com/openwallet-foundation/sd-jwt-js) directly — this package does not reimplement it.
 
 ## Install
 
 ```bash
-npm install @cheqd/agent-identity-ap2@beta
+npm install @cheqd/agent-toolkit-ap2@beta
 ```
 
 ## 1. Issue the mandate
 
 ```typescript
 import { SDJwtInstance } from '@sd-jwt/core';
-import { sha256Hasher } from '@cheqd/agent-identity-ap2';
+import { sha256Hasher } from '@cheqd/agent-toolkit-ap2';
 
 const issuerInstance = new SDJwtInstance({
   hasher: sha256Hasher,
@@ -39,7 +39,7 @@ const issued = await issuerInstance.issue({
 ## 2. Present it, bound to a specific transaction
 
 ```typescript
-import { transactionDataHash } from '@cheqd/agent-identity-ap2';
+import { transactionDataHash } from '@cheqd/agent-toolkit-ap2';
 
 const presenterInstance = new SDJwtInstance({
   hasher: sha256Hasher,

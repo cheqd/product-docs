@@ -2,16 +2,16 @@
 description: Configure DID resolution and Agent Card verification, shared by both bindings.
 ---
 
-# Setup Agent Identity
+# Setup Agent Toolkit
 
-> **Draft tutorial** — walks through `@cheqd/agent-identity`'s current, real API. Not yet externally reviewed; the API may change before a stable release.
+> **Draft tutorial** — walks through `@cheqd/agent-toolkit`'s current, real API. Not yet externally reviewed; the API may change before a stable release.
 
 Both the [A2A](a2a/sign-outgoing-requests.md) and [AP2](ap2/issue-mandate-presentation.md) bindings resolve the keys behind a DID through this package. This page sets that part up once.
 
 ## Install
 
 ```bash
-npm install @cheqd/agent-identity@beta
+npm install @cheqd/agent-toolkit@beta
 ```
 
 ## Resolve `did:cheqd` keys
@@ -19,7 +19,7 @@ npm install @cheqd/agent-identity@beta
 `createDidCheqdResolver` builds a resolver function against a universal-resolver-shaped endpoint (the public `resolver.cheqd.net`, or your own):
 
 ```typescript
-import { createDidCheqdResolver } from '@cheqd/agent-identity';
+import { createDidCheqdResolver } from '@cheqd/agent-toolkit';
 
 const resolveDidCheqd = createDidCheqdResolver({
   resolverUrl: 'https://resolver.cheqd.net/1.0/identifiers',
@@ -37,7 +37,7 @@ If you resolve `did:cheqd` documents some other way (for example through a Credo
 `createRetrievePublicKey` builds the callback `@a2a-js/sdk`'s `verifyAgentCardSignature` expects, resolving `did:web` and `did:key` natively and `did:cheqd` through the resolver above:
 
 ```typescript
-import { createRetrievePublicKey } from '@cheqd/agent-identity';
+import { createRetrievePublicKey } from '@cheqd/agent-toolkit';
 
 const retrievePublicKey = createRetrievePublicKey({
   // Reject any kid whose DID doesn't match the agent you expect to be talking to.

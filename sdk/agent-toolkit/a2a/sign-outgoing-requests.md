@@ -4,7 +4,7 @@ description: Add a DID-anchored, per-request proof to every SendMessage call.
 
 # A2A: Sign outgoing requests
 
-> **Draft tutorial** — walks through `@cheqd/agent-identity-a2a`'s current, real API, the same code path the package's own cross-language conformance suite runs. Not yet externally reviewed; the API may change before a stable release.
+> **Draft tutorial** — walks through `@cheqd/agent-toolkit-a2a`'s current, real API, the same code path the package's own cross-language conformance suite runs. Not yet externally reviewed; the API may change before a stable release.
 
 This adds a `CallInterceptor` to an [A2A](https://github.com/a2aproject/A2A) client ([`@a2a-js/sdk`](https://github.com/a2aproject/a2a-js)) that signs every outgoing `SendMessage` with a holder-of-key proof (`org.kya-os/proof.v1`) before it leaves the client, and verifies the server's response proof on the way back — failing the call itself if that check fails, not just recording a result for you to remember to check.
 
@@ -13,7 +13,7 @@ The proof itself — its signing, canonicalisation and the `signer`/provider obj
 ## Install
 
 ```bash
-npm install @cheqd/agent-identity-a2a@beta
+npm install @cheqd/agent-toolkit-a2a@beta
 ```
 
 ## 1. Build a signer for your client's key
@@ -36,7 +36,7 @@ const signer = await ed25519SignerFromJwk({
 You need the server's public key pinned ahead of time — the response-proof check does not do a DID-membership lookup for you, by design (see `docs/design-decisions.md`); resolve and pin it yourself, for example with [`createRetrievePublicKey`](../setup.md):
 
 ```typescript
-import { createProofInterceptor } from '@cheqd/agent-identity-a2a';
+import { createProofInterceptor } from '@cheqd/agent-toolkit-a2a';
 import { NodeCryptoProvider, SystemClockProvider, MemoryNonceCacheProvider, RuntimeFetchProvider } from '@kya-os/mcp/providers';
 
 const EXT_URI = 'https://kya-os.org/a2a/ext/proof/v1';
@@ -57,7 +57,7 @@ const { interceptor, state } = createProofInterceptor({
 
 `state.lastResponseCheck` holds the result of the most recent response-proof verification, for logging — not for deciding whether to trust the result. A failed check already threw out of `sendMessage()` by the time you'd read it.
 
-> `MemoryNonceCacheProvider` is single-process, development-only — a real deployment needs a cache that survives a restart. `@cheqd/agent-identity`'s `FileNonceCache` is one option; see its README.
+> `MemoryNonceCacheProvider` is single-process, development-only — a real deployment needs a cache that survives a restart. `@cheqd/agent-toolkit`'s `FileNonceCache` is one option; see its README.
 
 ## 3. Wire it into the client
 

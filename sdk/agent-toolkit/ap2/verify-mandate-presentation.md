@@ -4,20 +4,20 @@ description: Verify a presented mandate, its key binding, and that it covers the
 
 # AP2: Verify a mandate presentation
 
-> **Draft tutorial** — walks through `@cheqd/agent-identity-ap2`'s current, real API, the same wire format proven cross-language-conformant with the Python port in `conformance/cross-language-ap2-sd-jwt.mjs`. Not yet externally reviewed; the API may change before a stable release.
+> **Draft tutorial** — walks through `@cheqd/agent-toolkit-ap2`'s current, real API, the same wire format proven cross-language-conformant with the Python port in `conformance/cross-language-ap2-sd-jwt.mjs`. Not yet externally reviewed; the API may change before a stable release.
 
 Verifying a presented [AP2](https://github.com/google-agentic-commerce/AP2) mandate is two separate checks, both required: that the presentation itself is valid (correctly signed, fresh, bound to the right audience and nonce), and that it's bound to *this* transaction, not a different one with the same mandate replayed.
 
 ## Install
 
 ```bash
-npm install @cheqd/agent-identity-ap2@beta
+npm install @cheqd/agent-toolkit-ap2@beta
 ```
 
 ## 1. Verify the presentation
 
 ```typescript
-import { verifyOpenPaymentMandatePresentation } from '@cheqd/agent-identity-ap2';
+import { verifyOpenPaymentMandatePresentation } from '@cheqd/agent-toolkit-ap2';
 
 const result = await verifyOpenPaymentMandatePresentation({
   token, // the compact SD-JWT-VC ~ KB-JWT string you received
@@ -36,7 +36,7 @@ Use `verifyOpenCheckoutMandatePresentation` instead for a `mandate.checkout.open
 A valid presentation proves the holder signed *some* transaction binding — not necessarily the one you think you're processing:
 
 ```typescript
-import { verifyTransactionDataBinding } from '@cheqd/agent-identity-ap2';
+import { verifyTransactionDataBinding } from '@cheqd/agent-toolkit-ap2';
 
 const ok = verifyTransactionDataBinding(result.keyBinding, closedPaymentContent);
 if (!ok) {
