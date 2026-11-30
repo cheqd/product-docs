@@ -28,7 +28,7 @@ This is a different layer to the [Trust Registries for AI Agents](../../getting-
 
 ## Get started
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>TypeScript (npm)</strong></mark></td><td>Install the core identity package plus the A2A and/or AP2 binding you need, tagged <code>beta</code>.</td><td><a href="https://www.npmjs.com/package/@cheqd/agent-identity">https://www.npmjs.com/package/@cheqd/agent-identity</a></td></tr><tr><td><mark style="color:blue;"><strong>Python (PyPI)</strong></mark></td><td>Coming soon — the Python port is feature-complete and cross-language conformant with the TypeScript packages, published here once available.</td><td><a href="https://github.com/cheqd/agent-toolkit/tree/main/python/packages">https://github.com/cheqd/agent-toolkit/tree/main/python/packages</a></td></tr><tr><td><mark style="color:blue;"><strong>Design decisions</strong></mark></td><td>The full design-decision log and research behind this programme's choices.</td><td><a href="https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md">https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>TypeScript (npm)</strong></mark></td><td>Install the core identity package plus the A2A and/or AP2 binding you need, tagged <code>beta</code>.</td><td><a href="https://www.npmjs.com/package/@cheqd/agent-identity">https://www.npmjs.com/package/@cheqd/agent-identity</a></td></tr><tr><td><mark style="color:blue;"><strong>Python</strong></mark></td><td>Not on PyPI yet — install straight from the repository in the meantime.</td><td><a href="https://github.com/cheqd/agent-toolkit/tree/main/python/packages">https://github.com/cheqd/agent-toolkit/tree/main/python/packages</a></td></tr><tr><td><mark style="color:blue;"><strong>Design decisions</strong></mark></td><td>The full design-decision log and research behind this programme's choices.</td><td><a href="https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md">https://github.com/cheqd/agent-toolkit/blob/main/docs/design-decisions.md</a></td></tr></tbody></table>
 
 ### Install (TypeScript)
 
@@ -40,13 +40,15 @@ npm install @cheqd/agent-identity-ap2@beta   # for AP2
 
 ### Install (Python)
 
+The Python port is feature-complete and cross-language conformant with the TypeScript packages (every tutorial below applies equally to both), but isn't on PyPI yet. Install it straight from the repository instead:
+
 ```bash
-pip install cheqd-agent-identity
-pip install cheqd-agent-identity-a2a   # for A2A
-pip install cheqd-agent-identity-ap2   # for AP2
+pip install "cheqd-agent-identity @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/core"
+pip install "cheqd-agent-identity-a2a @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/a2a"   # for A2A
+pip install "cheqd-agent-identity-ap2 @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/ap2"   # for AP2
 ```
 
-> Python packages are not yet published — this is the install command to use once they are.
+Once the packages are on PyPI, this becomes a plain `pip install cheqd-agent-identity` — watch [the repository's releases](https://github.com/cheqd/agent-toolkit/releases) for that.
 
 ## Tutorials
 
