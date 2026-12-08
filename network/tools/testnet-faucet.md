@@ -19,8 +19,8 @@ The faucet is part of [cheqd Studio](https://studio.cheqd.net/). It can fund **a
 ## Request tokens in cheqd Studio
 
 1. Log in to [cheqd Studio](https://studio.cheqd.net/).
-2. In the left sidebar, open the **Account** tab and select **Balances & Faucet**.
-3. The address is filled in with your Studio testnet account. Replace it with your own `cheqd1…` address if you want to fund that instead.
+2. In the left menu, open **Account** and select **Balances and faucet**.
+3. Under **Send to**, choose **My account** to fund your Studio testnet account. To fund your own wallet, choose **A different address** and enter its `cheqd1…` address.
 4. Choose an amount, or leave the suggested one, and request the tokens.
 
 ## Request tokens through the API
@@ -50,7 +50,7 @@ The response shows the amount sent and the quota you have left.
 | Amount sent when none is requested | 10,000 |
 | Time between requests from one account | 10 seconds |
 
-New Studio accounts start with no testnet CHEQ. Nothing is sent automatically, because you may want to fund a wallet of your own instead. The Studio dashboard tells you when your testnet account is empty and links to **Balances & Faucet**.
+New Studio accounts start with no testnet CHEQ. If you use **Get started** to register an agent, or to issue credentials without an SDK, the portal requests 10,000 testnet CHEQ for your Studio account once. This counts towards your monthly limit. Otherwise nothing is sent automatically, because you may want to fund a wallet of your own. The Studio dashboard links to **Balances and faucet**.
 
 ## Errors
 

@@ -7,7 +7,7 @@ description: >-
 # Legacy Testnet Faucet (archived)
 
 {% hint style="warning" %}
-The standalone testnet faucet at `testnet-faucet.cheqd.io` is no longer in use. To request testnet CHEQ tokens, log in to [cheqd Studio](https://studio.cheqd.net/) and go to **Account** > **Balances & Faucet**. See [Testnet Faucet](testnet-faucet.md) for details.
+The standalone testnet faucet at `testnet-faucet.cheqd.io` is no longer in use. To request testnet CHEQ tokens, log in to [cheqd Studio](https://studio.cheqd.net/) and go to **Account** > **Balances and faucet**. See [Testnet Faucet](testnet-faucet.md) for details.
 
 This page is kept for reference only.
 {% endhint %}
