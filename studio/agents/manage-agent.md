@@ -67,7 +67,12 @@ After you replace a key:
 * **Your agent:** if it has its own copy of the old key, give it the new one.
 * **Partners:** tell anyone who saved the old public key.
 
-If someone else may have the old key, also revoke the agent's payment addresses and bind them again, because the old key signed them.
+### If someone else may have the old key
+
+Replacing the key is not enough, because any key listed in a DID Document can sign changes to it. Do these as well:
+
+1. **Remove the old key from the DID.** Send `POST /did/update` with the agent's `did` and a `verificationMethod` list that leaves the old key out. See [Update a DID](../dids/update-did.md). Signatures made with the old key can then no longer be checked.
+2. **Payment addresses:** revoke them and bind them again, because the old key signed them.
 
 ## Suspend an agent
 
