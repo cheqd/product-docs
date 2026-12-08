@@ -100,6 +100,10 @@ Full client-managed mode is still in development and we will update this documen
 
 DIDs created in cheqd Studio since 7 December 2026 use [Credo](../../sdk/credo/) for their identity functionality. DIDs created before then stay on our [Veramo SDK Plugin](https://github.com/cheqd/did-provider-cheqd) and keep working. You use the same API for both. Check out our [guide on supported SDKs](../../sdk/understanding-sdks.md) to understand how cheqd Studio fits together with our other Open Source packages.
 
+## Release notes
+
+Each release of the cheqd Studio API, with its changes, is listed in the [cheqd Studio releases on GitHub](https://github.com/cheqd/studio/releases?q=prerelease%3Afalse).
+
 ## Alternative: Use an SDK
 
 If you would rather a deeper integration with lower-level packages, instead of REST APIs, take a look at our suite of cheqd supported SDKs below. Each offers a different set of protocols and underlying technical capabilities.

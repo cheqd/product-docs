@@ -8,7 +8,7 @@
   * [🗝️ Create API Keys](getting-started/studio/api-keys.md)
   * [🪙 Token Top Up](getting-started/studio/token-top-up.md)
   * [🔄 Advanced Configuration Options](getting-started/studio/advanced.md)
-  * [♻️ Changelog](getting-started/studio/changelog.md)
+  * [♻️ Release Notes](https://github.com/cheqd/studio/releases?q=prerelease%3Afalse)
   * [🎨 Design your Solution](getting-started/studio/design/README.md)
     * [Establish Parties in Trust Ecosystem](getting-started/studio/design/establish-parties.md)
     * [Design your Trust Infrastructure](getting-started/studio/design/trust-infrastructure/README.md)
