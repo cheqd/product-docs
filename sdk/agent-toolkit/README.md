@@ -12,6 +12,8 @@ description: >-
 
 This is a different layer to the [Trust Registries for AI Agents](../../getting-started/ai-agents/) above: a trust registry proves an agent is *accredited*; Agent Toolkit proves that *this specific message, right now* came from the key that accreditation points to.
 
+To create an agent's `did:cheqd` identifier and issue its open mandates without writing code, see [Manage AI Agents](../../studio/agents/) in cheqd Studio.
+
 ## Key Features
 
 * **A2A trust binding** — a client interceptor and server executor gate for the [A2A protocol](https://github.com/a2aproject/A2A), adding a per-request, holder-of-key proof (KYA-OS's `org.kya-os/proof.v1`) over the request, plus an RFC 9421 HTTP Message Signature sibling.
