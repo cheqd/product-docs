@@ -45,7 +45,7 @@ const handler = withAgentIdentity(
     serverDid: SERVER_DID,
     serverKid: `${SERVER_DID}#key-1`,
     privateKey: serverCryptoKey,
-    publicKey: serverPrivateJwk.d,
+    publicKey: serverPublicJwk.x, // the public key
     cryptoProvider: new NodeCryptoProvider(),
   },
 );

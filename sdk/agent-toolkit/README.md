@@ -15,7 +15,7 @@ This is a different layer to the [Trust Registries for AI Agents](../../getting-
 ## Key Features
 
 * **A2A trust binding** — a client interceptor and server executor gate for the [A2A protocol](https://github.com/a2aproject/A2A), adding a per-request, holder-of-key proof (KYA-OS's `org.kya-os/proof.v1`) over the request, plus an RFC 9421 HTTP Message Signature sibling.
-* **AP2 binding** — DID-anchored `cnf` key continuity and mandate-chain verification for the [AP2 protocol](https://github.com/google-agentic-commerce/AP2)'s payment mandates, as a compact SD-JWT-VC + Key Binding JWT presentation.
+* **AP2 binding** — verification of the [AP2 protocol](https://github.com/google-agentic-commerce/AP2)'s open mandates, presented as a compact SD-JWT-VC + Key Binding JWT and bound to the holder's `cnf` key. Single hop only.
 * **DID-anchored throughout** — agent identity, delegation and revocation all resolve through `did:cheqd`, including reciprocal `did:web` ↔ `did:cheqd` linkage and DID-Linked Resource-based credential status.
 * **Cross-language conformance** — the TypeScript and Python implementations are verified interoperable with each other on every push, not just internally consistent.
 * **Available in TypeScript and Python**, package-for-package.

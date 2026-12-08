@@ -29,7 +29,7 @@ const issuerInstance = new SDJwtInstance({
 
 const issued = await issuerInstance.issue({
   vct: 'mandate.payment.open.1', // OPEN_PAYMENT_MANDATE_VCT
-  constraints: [{ type: 'payment.amount_range', currency: 'USD', max: 5000 }],
+  constraints: [{ type: 'payment.amount_range', currency: 'USD', max: 5000 }], // in cents: 50.00 USD
   cnf: { jwk: holderPublicJwk }, // the holder's key, not the issuer's
 });
 ```
