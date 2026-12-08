@@ -4,6 +4,10 @@ description: Learn how cheqd's Credential Payments work.
 
 # Understanding Credential Payments
 
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
+
 Build your knowledge about how cheqd's Credential Payment model works, including setting Access Control Conditions, and privacy-preserving payment flows.
 
 ## Learn about Credential Payments
