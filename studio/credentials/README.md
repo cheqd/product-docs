@@ -28,6 +28,10 @@ You can use SaaS products from our partners to create best-in-class credential e
 
 ## Get started with cheqd Studio
 
+{% hint style="info" %}
+For new integrations, we recommend the [Credo SDK](../../sdk/credo/). It issues credentials to wallets and supports SD-JWT. The cheqd Studio API below continues to work for VC-JWT and JSON-LD credentials. In the portal, the screens for issuing and managing credentials are shown only to accounts that issued or verified credentials, or created status lists, in the past.
+{% endhint %}
+
 Make sure you've [set up your account with cheqd Studio](../../getting-started/studio/set-up-account.md) and created your first DID, then you can start to:
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Issue Credentials</strong></mark></td><td>Issue <strong>W3C conformant Verifiable Credentials</strong> easily over REST API.</td><td><a href="issue-credential.md">issue-credential.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Verify Credentials</strong></mark></td><td>Verify whether Credentials are valid, have been tampered or have expired.</td><td><a href="verify-credential.md">verify-credential.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Verify Presentations</strong></mark></td><td>Verify whether a combination of Credentials are valid, have been tampered or have expired.</td><td><a href="verify-presentation.md">verify-presentation.md</a></td></tr></tbody></table>
