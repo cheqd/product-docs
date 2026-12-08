@@ -1,5 +1,6 @@
 ---
 description: Learn how cheqd's Credential Payments work.
+hidden: true
 ---
 
 # Understanding Credential Payments
