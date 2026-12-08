@@ -20,7 +20,7 @@ To create an agent's `did:cheqd` identifier and issue its open mandates without 
 * **AP2 binding** — verification of the [AP2 protocol](https://github.com/google-agentic-commerce/AP2)'s open mandates, presented as a compact SD-JWT-VC + Key Binding JWT and bound to the holder's `cnf` key. Single hop only.
 * **DID-anchored throughout** — agent identity, delegation and revocation all resolve through `did:cheqd`, including reciprocal `did:web` ↔ `did:cheqd` linkage and DID-Linked Resource-based credential status.
 * **Cross-language conformance** — the TypeScript and Python implementations are verified interoperable with each other on every push, not just internally consistent.
-* **Available in TypeScript and Python**, package-for-package.
+* **Available in TypeScript and Python**, with the same packages in each.
 
 ## Ideal for Developers Who
 
@@ -42,7 +42,7 @@ npm install @cheqd/agent-toolkit-ap2@beta   # for AP2
 
 ### Install (Python)
 
-The Python port is feature-complete and cross-language conformant with the TypeScript packages (every tutorial below applies equally to both), but isn't on PyPI yet. Install it straight from the repository instead:
+The Python port works with the TypeScript packages and is tested against them. It does not yet have the gRPC gate or Agent Card signing, and it isn't on PyPI yet. Install it straight from the repository instead:
 
 ```bash
 pip install "cheqd-agent-toolkit @ git+https://github.com/cheqd/agent-toolkit.git#subdirectory=python/packages/core"
