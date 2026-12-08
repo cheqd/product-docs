@@ -4,7 +4,7 @@ description: Issue W3C conformant Verifiable Credentials over REST API, using ch
 
 # Issue a Verifiable Credential
 
-Using the `/credential/create` API, it is possible to issue Verifiable Credentials, signed by a cheqd DID, in a few clicks or lines of code.&#x20;
+Using the `/credential/issue` API, it is possible to issue Verifiable Credentials, signed by a cheqd DID, in a few clicks or lines of code.&#x20;
 
 ## Step 1: Set up your account
 
@@ -38,14 +38,14 @@ Within the JSON object of the API request, you will need to input the `issuer` a
 
 Users have two options for compiling the Credential bodies and issuing Verifiable Credentials:
 
-1. **Filling out a simple form** using the `application/x-www-url-form-encoded` option within an API client of your choice.
+1. **Filling out a simple form** using the `application/x-www-form-urlencoded` option within an API client of your choice.
 2. **Compiling a Credential body yourself** using the `application/json` option within an API client of your choice.
 
 ### Option 1. Choose from a few variables and we will compile the Credential body for you
 
 This is the easiest way to issue Credentials and is recommended for users who are not overly familiar with compiling JSON objects.&#x20;
 
-Using the `application/x-www-url-form-encoded` option, users are able to choose between the following variables and options to issue Verifiable Credentials:
+Using the `application/x-www-form-urlencoded` option, users are able to choose between the following variables and options to issue Verifiable Credentials:
 
 <details>
 
@@ -63,7 +63,7 @@ did:cheqd:testnet:7bf81a20-633c-4cc7-bc4a-5a45801005e0
 
 <summary><strong>subjectDid (required)</strong></summary>
 
-This is the DID of the Credential subject, created in [Step ](issue-credential.md#step-2-create-an-issuer-did)[3](issue-credential.md#optional-step-3-create-a-subject-did). This needs to be a `did:key` or `did:vda` DID. For example:
+This is the DID of the Credential subject, created in [Step ](issue-credential.md#step-2-create-an-issuer-did)[3](issue-credential.md#optional-step-3-create-a-subject-did). This can be a `did:key`, `did:cheqd` or `did:vda` DID. For example:
 
 ```json
 did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK
@@ -129,7 +129,7 @@ VerifiableCredential
 This is an optional property that defines information about the expiration date of a Verifiable Credential, conforming to the [expiration section of the Verifiable Credentials Data Model](https://www.w3.org/TR/vc-data-model/#expiration). For example:
 
 ```json
-2023-06-08T13:49:28.000Z
+2030-06-08T13:49:28.000Z
 ```
 
 </details>
@@ -141,7 +141,7 @@ This is an optional property that defines information about the expiration date 
 Format of the Verifiable Credential. Defaults to VC-JWT.
 
 * jwt (VC-JWT)
-* lds (JSON-LD)
+* jsonld (JSON-LD). Every attribute must be defined by one of the `@context` entries, for example `https://schema.org` for `name`. Otherwise the API returns `400` and names the attributes that are not defined.
 
 </details>
 
@@ -149,86 +149,30 @@ Format of the Verifiable Credential. Defaults to VC-JWT.
 
 <summary><strong>credentialStatus (optional)</strong></summary>
 
-`credentialStatus` properties for VC revocation or suspension. Takes `statusListName` and `statusListPurpose` as inputs. If you have already created a Status List, you can include the same inputs here to map this issued credential within the created bitstring.&#x20;
+`credentialStatus` properties for VC revocation or suspension. Takes `statusListName`, `statusListType` and `statusPurpose` as inputs. All three are required. The [Status List](../status-lists/bitstring-status-list/create-status-list.md) must already exist for the issuer DID, with the same name and type.
 
-Note that this is the same for [unencrypted Status Lists](../status-lists/) and for [encrypted Status Lists](../payments/charge.md). For example:
-
-```json
-{
-  "statusPurpose": "revocation",
-  "statusListName": "employee-credentials"
-}
-```
-
-</details>
-
-#### Additional options for specifying credentialStatus bitstring index
-
-Below are a set of examples of alternative input parameters for users to specify the bitstring index of the issued Credential. The bitstring index is where exactly the issued credential will map to within the Status List. This should be noted and stored by the issuer to keep a record of which issued credentials are active, revoked or suspended:
-
-<details>
-
-<summary>Example Request Format: Random Bitstring index</summary>
-
-```json
-{
-  "statusPurpose": "revocation",
-  "statusListName": "employee-credentials"
-}
-
-```
-
-</details>
-
-<details>
-
-<summary>Example Request Format: Specified Bitstring index</summary>
+`statusListType` is `BitstringStatusList` or `StatusList2021`. For example:
 
 ```json
 {
   "statusPurpose": "revocation",
   "statusListName": "employee-credentials",
-  "statusListIndex": 1543
+  "statusListType": "BitstringStatusList"
 }
-
-```
-
-</details>
-
-<details>
-
-<summary>Example Request Format: Bitstring index within a given range</summary>
-
-```json
-{
-  "statusPurpose": "revocation",
-  "statusListName": "employee-credentials"
-  "statusListRangeStart": 1000,
-  "statusListRangeEnd": 2000
-}
-```
-
-</details>
-
-<details>
-
-<summary>Example Request Format: Bitstring including omitted bits </summary>
-
-```json
-{
-  "statusPurpose": "revocation",
-  "statusListName": "employee-credentials"
-  "statusListRangeStart": 1000,
-  "statusListRangeEnd": 2000,
-  "indexNotIn": 1001. 1264. 1268, 1854
-}
-
 ```
 
 </details>
 
 {% hint style="info" %}
-Ensure that the `"statusPurpose"` and `"statusListName"` is the same as the existing Status List on-ledger.
+In a form request, send each attribute as its own field, for example `attributes[name]=Bob`. A JSON object sent as one form field is refused. If in doubt, use `application/json`.
+{% endhint %}
+
+#### The position of the credential in the Status List
+
+cheqd Studio gives each credential the next free position in the Status List. You cannot choose a position or a range, so leave `statusListIndex` out. The position is returned in the `credentialStatus` section of the issued credential. Keep a record of the credentials you issue, because you need the credential to revoke or suspend it later.
+
+{% hint style="info" %}
+Ensure that `"statusListName"` and `"statusListType"` are the same as the existing Status List on-ledger. For a `StatusList2021` list, `"statusPurpose"` must be the same too.
 {% endhint %}
 
 ### Option 2. Publish a JSON payload yourself
@@ -258,14 +202,14 @@ Below is an example of the request format for issuing a Verifiable Credential us
   "credentialStatus": {
     "statusPurpose": "revocation",
     "statusListName": "employee-credentials",
-    "statusListIndex": 10
+    "statusListType": "BitstringStatusList"
   }
 }
 ```
 
 ## Step 5: Issue a Credential using the API below
 
-Execute the API below to issue a Verifiable Credential, signed by your issuer DID.
+Execute the API below to issue a Verifiable Credential, signed by your issuer DID. The response is the credential. The `X-Issued-Credential-Id` response header has the ID of Studio's record of it, which you can use with `GET /credentials/issued/{id}`.
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential/issue" method="post" %}
 [Broken link](broken-reference)
@@ -276,5 +220,3 @@ Execute the API below to issue a Verifiable Credential, signed by your issuer DI
 Below are a list of alternatives for using Credentials with cheqd support. Each offers a different set of protocols and underlying technical capabilities.
 
 <table data-card-size="large" data-view="cards" data-full-width="false"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Veramo SDK Plugin</strong></mark></td><td>The <strong>Veramo SDK Plugin</strong> is an extension of the Veramo SDK, a JavaScript framework for Trusted Data, adding support for cheqd functionality.</td><td><a href="../../sdk/veramo/">veramo</a></td></tr><tr><td><mark style="color:blue;"><strong>Credo</strong></mark></td><td>Credo is an SDK which <a href="https://hyperledger.github.io/anoncreds-spec/"><strong>supports ZKCreds (AnonCreds)</strong></a> and regular Verifiable Credentials natively with cheqd support. </td><td><a href="../../sdk/credo/">credo</a></td></tr><tr><td><mark style="color:blue;"><strong>ACA-Py</strong></mark></td><td>ACA-Py (Aries Cloud Agent Python) is an SDK that can issue AnonCreds, JSON-LD and SD-JWT credentials with full cheqd support.</td><td><a href="../../sdk/aca-py/">aca-py</a></td></tr><tr><td><mark style="color:blue;"><strong>Walt.id SSI Kit</strong></mark></td><td>Walt.id SSI Kit is an SDK that supports the <a href="https://digital-strategy.ec.europa.eu/en/library/european-digital-identity-architecture-and-reference-framework-outline"><strong>European Architecture and Reference Framework (ARF)</strong></a> standards for identity, with full cheqd support. </td><td><a href="../../sdk/walt-id.md">walt-id.md</a></td></tr></tbody></table>
-
-t

@@ -36,7 +36,7 @@ This ensures that **only the current controller(s)** of the DID can authorize it
 
 ## How to Deactivate a DID
 
-Use the API below to submit a request to deactivate a `did:cheqd` DID.
+Use the API below to submit a request to deactivate a `did:cheqd` DID. cheqd Studio signs the request with the keys it holds for the DID, so you only need to pass the DID. If the DID is already deactivated, the API returns `409`.
 
 {% openapi-operation spec="cheqd-studio-api" path="/did/deactivate/{did}" method="post" %}
 [Broken link](broken-reference)

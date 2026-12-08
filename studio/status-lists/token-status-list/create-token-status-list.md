@@ -72,17 +72,16 @@ Note that each JWT or CWT must be **below \~45kb in size**.
 
 ## Step 4: Encode the file
 
-Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Unix systems, you can use the following command input:
+Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Linux, you can use the following command. On macOS, use `base64 -i statusListToken.json` instead:
 
 ```bash
-$ base64 -w 0 resource.json
-<path-to-the-resource-file>
+$ base64 -w 0 statusListToken.json
 ```
 
 Expected output:
 
 ```bash
-$ base64 -w 0 resource.json
+$ base64 -w 0 statusListToken.json
 SGVsbG8sIHdvcmxk
 ```
 
@@ -97,7 +96,7 @@ For example:
 ```json
 {
     "data": "SGVsbG8sIHdvcmxk",
-    "encoding": "base64url",
+    "encoding": "base64",
     "name": "DegreeCredentialStatus",
     "type": "TokenStatusList"
 }
@@ -105,7 +104,7 @@ For example:
 
 ## Step 6: Populate the request inputs and hit the API
 
-Ensure that you link this Token Status List to the DID that you created in step 3. This will sign the resource with the same verification method keys in your DID Document, ensuring cryptographic integrity and Controllership of the Status List.
+Ensure that you link this Token Status List to the DID that you created in step 2. This will sign the resource with the same verification method keys in your DID Document, ensuring cryptographic integrity and Controllership of the Status List.
 
 As a DID-Linked Resource, the Token Status List will have a **fully resolvable DID URL** which can be referenced within the body of Verifiable Credentials, and queried by verification policies to establish the status of the specific credential.&#x20;
 
@@ -160,7 +159,7 @@ For example:
 
 In order to **reference the Token Status List at a particular point in time**, the following construction needs to be used:
 
-`did:cheqd:<namespace>:<resourceCollectionId>?resourceName=<resourceName>&resourceType=<resourceType>&resourceVerionTime=<XMLDateTime>`
+`did:cheqd:<namespace>:<resourceCollectionId>?resourceName=<resourceName>&resourceType=<resourceType>&resourceVersionTime=<XMLDateTime>`
 
 For example:
 

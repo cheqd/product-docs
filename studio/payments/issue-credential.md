@@ -6,6 +6,10 @@ description: >-
 
 # Issue Credential with Encrypted Status List
 
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
+
 Issuers are able to add encrypted Status Lists to the body of the Credential if they have previously created an Encrypted Status List on-ledger.
 
 ## Step 1: Set up your account
@@ -28,7 +32,7 @@ Follow the tutorial here to create an encrypted Status List with a set of Paymen
 
 ## Step 4: Specify the encrypted Status List within Credential body
 
-Follow the instructions within the `/credential/create` API below to format and issue a Verifiable Credential.
+Follow the instructions within the `/credential/issue` API below to format and issue a Verifiable Credential.
 
 <table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Issue Credential</strong></mark></td><td>Issue a W3C conformant Verifiable Credential using the cheqd Studio APIs.</td><td><a href="../credentials/issue-credential.md">issue-credential.md</a></td></tr></tbody></table>
 

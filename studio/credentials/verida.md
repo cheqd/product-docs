@@ -4,7 +4,7 @@ description: Setup your Verida Wallet to receive W3C Verifiable Credentials.
 
 # Setup Verida Wallet
 
-cheqd Studio currently is setup to work with the Verida Wallet. In 2025, we will be building compatibility with a full suite of other digital identity wallets.&#x20;
+This page explains how to find your `did:vda` address in the Verida Wallet. To deliver credentials to other digital identity wallets, use an SDK such as [Credo](../../sdk/credo/).&#x20;
 
 ## Verida Wallet <a href="#verida-wallet" id="verida-wallet"></a>
 

@@ -4,6 +4,10 @@ description: Create an encrypted Status List Resource using cheqd Studio.
 
 # Charge for Status List
 
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
+
 To create an encrypted Verifiable Credential Status List with a set of Access Control Conditions, an Issuer will need to follow the steps below:
 
 ## Step 1: Set up your account
@@ -44,10 +48,10 @@ For the purpose of this tutorial, we will assume the user is creating an encrypt
 
 Using the `/credential-status/create/encrypted` API, users have two options for creating an encrypted Status List on-ledger:
 
-1. **Filling out a simple form** using the `application/x-www-url-form-encoded` option on the Swagger UI.
+1. **Filling out a simple form** using the `application/x-www-form-urlencoded` option on the Swagger UI.
 2. **Compiling a Status List payload yourself** using the `application/json` option on the Swagger UI.
 
-{% openapi-operation spec="cheqd-studio-api" path="/credential-status/update/encrypted" method="post" %}
+{% openapi-operation spec="cheqd-studio-api" path="/credential-status/create/encrypted" method="post" %}
 [Broken link](broken-reference)
 {% endopenapi-operation %}
 
@@ -55,7 +59,7 @@ Using the `/credential-status/create/encrypted` API, users have two options for 
 
 This is the easiest way to create encrypted Status Lists on cheqd and is recommended for users who are not overly familiar with compiling JSON objects.&#x20;
 
-Using the `application/x-www-url-form-encoded` option on the Swagger UI, users are able to choose between the following variables and options to create an encrypted Status List on-ledger:
+Using the `application/x-www-form-urlencoded` option on the Swagger UI, users are able to choose between the following variables and options to create an encrypted Status List on-ledger:
 
 <details>
 
@@ -210,7 +214,7 @@ The table below expands on some of the required parameters:
 
 Once the Issuer has populated the requisite information for the encrypted Status List request, they can use the API below to submit it to the ledger.&#x20;
 
-{% openapi-operation spec="cheqd-studio-api" path="/credential-status/update/encrypted" method="post" %}
+{% openapi-operation spec="cheqd-studio-api" path="/credential-status/create/encrypted" method="post" %}
 [Broken link](broken-reference)
 {% endopenapi-operation %}
 

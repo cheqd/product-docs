@@ -19,7 +19,7 @@ The user is able to set verification parameters to filter whether they want to v
 <summary>verifyStatus</summary>
 
 * true (indicates that the user wants to verify the Credential Status, requiring a credentialStatus property to be present in the Credential)
-* false (Default. Indicates that the user does not want to verify the Credential Status.&#x20;
+* false (Default. Indicates that the user does not want to verify the Credential Status. A revoked or suspended Credential can then still return `verified: true`.)&#x20;
 
 </details>
 
@@ -34,14 +34,37 @@ When dealing with JSON-LD type Verifiable Credentials you also MUST provide the 
 
 </details>
 
+<details>
+
+<summary>allowDeactivatedDid</summary>
+
+* true (accepts a Credential whose issuer DID has been deactivated)
+* false (default)
+
+</details>
+
+Pass these as query parameters, for example `/credential/verify?verifyStatus=true`.
+
 ## Step 3: Pass the Credential to the API
 
-Simply paste the JWT or the full credential body  into the request field of the `/credential/verify` API, and the API will give you a response including the following verification policies:
+Simply paste the JWT or the full credential body into the `credential` field of the `/credential/verify` API, and the API will give you a response including the following verification policies:
 
 1. Whether the Credential has been tampered
 2. Whether the Credential has a valid issuance date
 3. Whether the Credential has expired
-4. Whether the Credential Status is valid
+4. Whether the Credential Status is valid, if you set `verifyStatus` to `true`
+
+### Read the status as well as `verified`
+
+With `verifyStatus=true`, the response for a revoked or suspended Credential depends on when its issuer DID was created:
+
+| Issuer DID | Response for a revoked or suspended Credential |
+| --- | --- |
+| Created in cheqd Studio since 7 December 2026 | `400` with `verified: false`, and `revoked` or `suspended` set to `true` |
+| Created earlier, or not in cheqd Studio, with a `StatusList2021` list | `200` with `verified: true`, and `revoked` or `suspended` set to `true` |
+| Created earlier, or not in cheqd Studio, with a `BitstringStatusList` list | `200` with `verified: true`, `valid: false` and a `message`, such as `revoked` |
+
+Always check `revoked`, `suspended` and `valid`, not only `verified`.
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential/verify" method="post" %}
 [Broken link](broken-reference)

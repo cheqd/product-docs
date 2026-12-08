@@ -8,6 +8,8 @@
 
 The Bitstring Status List supported in cheqd Studio utilise [bitstrings](https://w3c-ccg.github.io/vc-status-list-2021/#conceptual-framework) to represent whether a Verifiable Credential has been suspended/revoked or not. A bitstring can be thought of as a long list of 1s and 0s, where, if the binary value of the position in the list is 1 (one), the [verifiable credential](https://w3c-ccg.github.io/vc-status-list-2021/#dfn-verifiable-credentials) is revoked, if it is 0 (zero) it is not revoked.
 
+Bitstring Status Lists that cheqd Studio creates for revocation or suspension use two bits for each Credential by default, so that one list can hold four values: valid, revoked, suspended and unknown.
+
 ![Graphic showing the StatusList2021 bitstring](<../../../.gitbook/assets/StatusList21 Bitstring.png>)
 
 _**Figure 1**: Graphic showing the Bitstring Status List bitstring_
