@@ -198,7 +198,7 @@ If the above `cmd` resulted something like this:
 
 This means you don't have enough tokens in your wallet.
 
-You can go to cheqd's [testnet faucet](https://studio.cheqd.net/) (log in to cheqd Studio and go to **Account** > **Balances and faucet**) to get your account some test tokens. It funds any cheqd testnet address: change the address in the form to your own. See [Testnet Faucet](../../../network/tools/testnet-faucet.md).
+You can go to cheqd's [testnet faucet](https://studio.cheqd.net/) (log in to cheqd Studio and go to **Account** > **Balances and faucet**) to get your account some test tokens. It funds any cheqd testnet address: choose **A different address** in the form and enter your own. See [Testnet Faucet](../../../network/tools/testnet-faucet.md).
 
 After successfully creating your DID, you should see something like this:
 
