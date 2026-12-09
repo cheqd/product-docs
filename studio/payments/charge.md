@@ -1,5 +1,6 @@
 ---
 description: Create an encrypted Status List Resource using cheqd Studio.
+hidden: true
 ---
 
 # Charge for Status List

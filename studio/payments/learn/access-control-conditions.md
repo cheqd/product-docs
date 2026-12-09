@@ -1,5 +1,6 @@
 ---
 description: Understand how cheqd's Payment Rails work with Access Control Conditions.
+hidden: true
 ---
 
 # Access Control Conditions

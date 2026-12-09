@@ -2,6 +2,7 @@
 description: >-
   Charge for Verifiable Credentials using encrypted DID-Linked Resources (DLRs)
   with Access Control Conditions, and build Verifier-pays-Issuer payment flows.
+hidden: true
 ---
 
 # ♻️ Charge for Verifiable Credentials

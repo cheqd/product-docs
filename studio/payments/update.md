@@ -2,6 +2,7 @@
 description: >-
   Publish multiple revocation or suspension updates, or rotate encryption keys
   using cheqd Studio.
+hidden: true
 ---
 
 # Bulk Update or Rotate Encryption Keys

@@ -2,6 +2,7 @@
 description: >-
   Understand how to issue a W3C Verifiable Credential including an encrypted
   Status List in the body.
+hidden: true
 ---
 
 # Issue Credential with Encrypted Status List

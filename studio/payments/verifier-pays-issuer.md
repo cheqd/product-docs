@@ -1,5 +1,6 @@
 ---
 description: How a Verifier pays an Issuer to decrypt an encrypted Status List.
+hidden: true
 ---
 
 # Create Verifier Pays Issuer flow
