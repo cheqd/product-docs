@@ -32,7 +32,7 @@ You can list 1 to 50 tools. Use the exact names that the tool server uses, becau
 
 A spending mandate says what the agent may buy within limits that you set. It is an open mandate from [AP2](https://github.com/google-agentic-commerce/AP2), which is a draft standard. cheqd Studio issues open mandates only. It does not take payments or move money.
 
-The mandate is bound to the agent's P-256 key. The agent cannot pass it on to another agent.
+The mandate is bound to the agent's P-256 key. The agent cannot pass it on to another agent. If the agent has [registered a P-256 key of its own](agent-held-keys.md#spending-mandates-bound-to-the-agents-key) (preview), the mandate is bound to that key. Otherwise it is bound to the P-256 key in the agent's DID.
 
 In the portal, open the **Spending** step and choose:
 
@@ -123,9 +123,9 @@ Issuing a new mandate does not replace an old one. If the old one should stop, [
 
 ### Present the mandate
 
-To use a mandate, the agent signs a presentation for one merchant and one transaction with its P-256 private key. cheqd Studio has no API that signs this for the agent, so the agent needs its own copy of the key.
+To use a mandate, the agent signs a presentation for one merchant and one transaction with the private key of the P-256 key that the mandate is bound to. cheqd Studio has no API that signs this for the agent.
 
-You can export your keys in the portal, under **Account** > **Profile** > **Export my keys**. The export is one encrypted file with the keys of **all** your identifiers and payment accounts. Do not give the whole file to an agent. Take out only the key that the agent needs, and keep it in a secrets store.
+If the agent has [registered a P-256 key of its own](agent-held-keys.md) (preview), it already holds that key, and no private key has to leave cheqd Studio. Otherwise the agent needs a copy of the key that cheqd Studio holds for its DID. You can export your keys in the portal, under **Account** > **Profile** > **Export my keys**. The export is one encrypted file with the keys of **all** your identifiers and payment accounts. Do not give the whole file to an agent. Take out only the key that the agent needs, and keep it in a secrets store.
 
 [Issue a mandate presentation](../../sdk/agent-toolkit/ap2/issue-mandate-presentation.md) shows the format. You have the mandate already, so start at step 2 of that page, and sign with ES256 because the key is P-256.
 
@@ -134,7 +134,7 @@ You can export your keys in the portal, under **Account** > **Profile** > **Expo
 cheqd Studio puts the limits in the mandate, but it does not count what the agent spends. The merchant or payment service that accepts the mandate must:
 
 1. Do the [checks for every credential](README.md#checks-for-every-credential), including the status list.
-2. Check that the presentation was signed by the key in the mandate, for this merchant and this transaction, and that this key is in the agent's DID.
+2. Check that the presentation was signed by the key in the mandate, for this merchant and this transaction, and that this key is in the agent's DID. A key that the agent holds itself is not in its DID: see [What the merchant checks](agent-held-keys.md#what-the-merchant-checks).
 3. Check the amount, currency and payee against the limits.
 4. Keep a record of each payment under the mandate, and refuse a payment that goes over the number of payments or the total budget.
 5. Check how often payments are made, if the mandate repeats.

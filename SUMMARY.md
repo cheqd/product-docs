@@ -52,6 +52,8 @@
   * [Register an Agent](studio/agents/register-agent.md)
   * [Set Limits and Permissions](studio/agents/set-permissions.md)
   * [Change or Stop an Agent](studio/agents/manage-agent.md)
+  * [Keys the Agent Holds (Preview)](studio/agents/agent-held-keys.md)
+  * [KYA-OS Delegations (Preview)](studio/agents/kya-os-delegations.md)
 * [♻️ Charge for Verifiable Credentials](studio/payments/README.md)
   * [Understanding Credential Payments](studio/payments/learn/README.md)
     * [Access Control Conditions](studio/payments/learn/access-control-conditions.md)
