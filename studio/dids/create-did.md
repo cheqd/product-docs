@@ -26,16 +26,16 @@ Make sure you have set up your account with **cheqd Studio** and have generated 
 
 Using the `/did/create` API, users have two options for creating a `did:cheqd` DID and associated DID Document on-ledger:
 
-1. **Filling out a simple form** using the `application/x-www-url-form-encoded` or `application/json` option within an API client of your choice.
+1. **Filling out a simple form** using the `application/x-www-form-urlencoded` or `application/json` option within an API client of your choice.
 2. **Compiling a full DID Document body yourself** using the `application/json` option, using already created identity keys, within an API client of your choice.
 
 ### Option 1. Choose from a few variables and we will compile the DID for you
 
 This is the easiest way to create DIDs on cheqd and is recommended for users who are not overly familiar with compiling DID Documents.&#x20;
 
-#### Using application/x-www-url-form-encoded
+#### Using application/x-www-form-urlencoded
 
-Using the `application/x-www-url-form-encoded` option, users are able to choose between the following variables to compile your DID:
+Using the `application/x-www-form-urlencoded` option, users are able to choose between the following variables to compile your DID:
 
 <details>
 
@@ -48,7 +48,7 @@ Using the `application/x-www-url-form-encoded` option, users are able to choose 
 
 <details>
 
-<summary>identifierFormatType (required)</summary>
+<summary>identifierFormatType (optional, default uuid)</summary>
 
 * "uuid" - this is a Universally Unique Identifier (recommended)
 * "base58btc" - this is an identifier which is commonly used for Hyperledger Indy transactions
@@ -61,7 +61,7 @@ Using the `application/x-www-url-form-encoded` option, users are able to choose 
 
 * "Ed25519VerificationKey2018" (recommended)
 * "Ed25519VerificationKey2020"
-* "JSONWebKey2020"
+* "JsonWebKey2020"
 
 </details>
 
@@ -82,6 +82,10 @@ This input field contains the required inputs for adding in a `service` section 
 ```
 
 </details>
+
+{% hint style="info" %}
+In a form request, send objects and lists as separate fields, for example `service[0][type]=LinkedDomains`. A JSON object sent as one form field is refused. If in doubt, use `application/json`.
+{% endhint %}
 
 From this request, cheqd Studio **will automatically create and publish a DID and associated DID Document to the ledger** and return it as a response.
 
@@ -154,7 +158,7 @@ Or, if you have [created a keypair already](create-identity-keys.md) that you wa
   "network": "testnet",
   "identifierFormatType": "uuid",
   "options": {
-    "key": "8255ddadd75695e01f3d98fcec8ccc7861a030b317d4326b0e48a4d579ddc43a", // Pass kid if you have created a key separately
+    "key": "8255ddadd75695e01f3d98fcec8ccc7861a030b317d4326b0e48a4d579ddc43a",
     "verificationMethodType": "Ed25519VerificationKey2018"
   }
 }
@@ -177,7 +181,7 @@ Using the `application/json` option, users are able to choose between the follow
 
 <details>
 
-<summary>identifierFormatType (required)</summary>
+<summary>identifierFormatType (optional, default uuid)</summary>
 
 * "uuid" - this is a Universally Unique Identifier (recommended)
 * "base58btc" - this is an identifier which is commonly used for Hyperledger Indy transactions
@@ -190,7 +194,7 @@ Using the `application/json` option, users are able to choose between the follow
 
 * "Ed25519VerificationKey2018" (recommended)
 * "Ed25519VerificationKey2020"
-* "JSONWebKey2020"
+* "JsonWebKey2020"
 
 _Note that this should be nested under `options`_
 
@@ -209,11 +213,11 @@ _Note that this should be nested under `options`_
 
 ### Option 2. Publish a fully compiled DID Document body yourself
 
-Instead of generating a DID Document using simple parameters, you can create a fully formatted DID Document yourself. Before, submitting a manually created DID, you will need to have [created a set of identity keys](create-subject-did.md) to input the key material into the DID document.
+Instead of generating a DID Document using simple parameters, you can create a fully formatted DID Document yourself. Before, submitting a manually created DID, you will need to have [created a set of identity keys](create-identity-keys.md) to input the key material into the DID document.
 
 #### Step 1: Create a new keypair
 
-Use the [`/key/create` API](create-subject-did.md) to generate a new keypair within the Credential Service key management store. Copy the `publicKeyHex`.&#x20;
+Use the [`/key/create` API](create-identity-keys.md) to generate a new keypair in cheqd Studio. Copy the `kid` and the `publicKeyHex`.&#x20;
 
 #### Step 2 (option 1): Utilise the DID Document template helper&#x20;
 
@@ -221,45 +225,42 @@ To simplify this process of formatting a DID Document using your own keys, we've
 
 #### Step 3: Paste the response
 
-Within the `/did/create` JSON payload, paste the response of your DID Document template, with your own signing keys.&#x20;
+Within the `/did/create` JSON payload, paste the response of your DID Document template as `didDocument`. Add an `options` section with the `kid` from Step 1 and a `verificationMethodType`. Without `options`, the request returns `400`.
+
+cheqd Studio builds the `verificationMethod` section from `options`, with the ID `#key-1`, and replaces any `verificationMethod` you send. Include `assertionMethod`, so that the DID can issue credentials.
 
 **Request format:**
 
 ```json
 {
+  "options": {
+    "key": "8255ddadd75695e01f3d98fcec8ccc7861a030b317d4326b0e48a4d579ddc43a",
+    "verificationMethodType": "JsonWebKey2020"
+  },
   "didDocument": {
     "id": "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63",
     "controller": [
       "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63"
     ],
-    "verificationMethod": [
-      {
-        "id": "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63#key-1",
-        "type": "JsonWebKey2020",
-        "controller": "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63",
-        "publicKeyJwk": {
-          "crv": "Ed25519",
-          "kty": "OKP",
-          "x": "BFSLOxwMJgpmWRtTUuo0JAvz6VXGp4WDDcN0dFfCQKo"
-        }
-      }
-    ],
     "authentication": [
+      "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63#key-1"
+    ],
+    "assertionMethod": [
       "did:cheqd:testnet:0ff9df5d-653b-4f77-a66c-0035abc34d63#key-1"
     ]
   }
 }
-
 ```
 
 #### Step 2 (option 2) Use application/json options
 
-Alternatively, you can use the `application/json` request format below.&#x20;
+Alternatively, you can write the DID Document yourself, without the template helper.&#x20;
 
-You can use the `kid` created from Step 1 within the options section, and then compile the remainder of tour DID Document.
+Use the `kid` created from Step 1 within the `options` section, and then compile the remainder of your DID Document.
 
 ```json
-"options": {
+{
+  "options": {
     "key": "8255ddadd75695e01f3d98fcec8ccc7861a030b317d4326b0e48a4d579ddc43a",
     "verificationMethodType": "Ed25519VerificationKey2018"
   },
@@ -272,6 +273,9 @@ You can use the `kid` created from Step 1 within the options section, and then c
       "did:cheqd:testnet:7bf81a20-633c-4cc7-bc4a-5a45801005e0"
     ],
     "authentication": [
+      "did:cheqd:testnet:7bf81a20-633c-4cc7-bc4a-5a45801005e0#key-1"
+    ],
+    "assertionMethod": [
       "did:cheqd:testnet:7bf81a20-633c-4cc7-bc4a-5a45801005e0#key-1"
     ],
     "service": [
@@ -289,7 +293,7 @@ You can use the `kid` created from Step 1 within the options section, and then c
 
 ## Step 3: Hit execute on the API
 
-Hit execute on the API below to create your `did:cheqd` DID and associated DID Document.
+Hit execute on the API below to create your `did:cheqd` DID and associated DID Document. If your account has too little CHEQ to pay the network fee, the API returns `402`: see [Token Top Up](../../getting-started/studio/token-top-up.md).
 
 {% openapi-operation spec="cheqd-studio-api" path="/did/create" method="post" %}
 [Broken link](broken-reference)
@@ -299,8 +303,8 @@ Hit execute on the API below to create your `did:cheqd` DID and associated DID D
 
 After creating a DID or multiple DIDs, users can list all the created DIDs associated with their account. Using the `/did/list` API.&#x20;
 
-{% openapi src="https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json" path="/did/list" method="get" expanded="true" %}
-[https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json](https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json)
+{% openapi src="https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json" path="/did/list" method="get" expanded="true" %}
+[https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json](https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json)
 {% endopenapi %}
 
 ## Alternatives

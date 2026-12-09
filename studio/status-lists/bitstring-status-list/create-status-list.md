@@ -20,33 +20,37 @@ Before you can create a Status List, you need to create a DID which is used to l
 
 <table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Create an Issuer DID</strong></mark></td><td>Create a W3C conformant DID on cheqd using the <code>did:cheqd</code> DID Method.</td><td><a href="../../dids/create-did.md">create-did.md</a></td></tr></tbody></table>
 
-## Step 3: Select the unencrypted Status List API
+## Step 3: Choose the type and purpose of the Status List
 
-When [creating a Status List](../), a user will have the following options:&#x20;
+Use the `/credential-status/create/unencrypted` API. This creates a regular Status List on-ledger, where the contents of the Status List are visible to any users who query the blockchain. Encrypted Status Lists are not supported in cheqd Studio for now.
+
+Both options below need two query parameters, for example `?listType=BitstringStatusList&statusPurpose=revocation`:
 
 <details>
 
-<summary>/credential-status/create/encrypted</summary>
+<summary>listType (required)</summary>
 
-Using this API will encrypt the bitstring of the Status List, meaning that a set of Payment Conditions will need to be met in order to access the Status List contents.
+* BitstringStatusList
+* StatusList2021 (an earlier format)
 
 </details>
 
 <details>
 
-<summary>/credential-status/create/unencrypted</summary>
+<summary>statusPurpose (required)</summary>
 
-Using this API will create a regular Status List on-ledger, where the contents of the Status List are visible to any users who queries the blockchain.&#x20;
+* revocation (creates a Status List where each entry refers to revocation status)
+* suspension (creates a Status List where each entry refers to suspension status. Note that suspended Credentials may become unsuspended).
+
+A `BitstringStatusList` can have more than one purpose, for example `statusPurpose=revocation,suspension`. The purpose cannot be changed later.
 
 </details>
-
-For the purpose of this tutorial, we will assume the user is creating an unencrypted Status List. For encrypted Status Lists, [follow the tutorial here](../../payments/charge.md).
 
 ## Step 4: Create unencrypted Status List
 
-Using the `/credential-status/create/unencrypted` API, users have two options for creating an encrypted Status List on-ledger:
+Using the `/credential-status/create/unencrypted` API, users have two options for creating an unencrypted Status List on-ledger:
 
-1. **Filling out a simple form** using the `application/x-www-url-form-encoded` option within an API client of your choice.
+1. **Filling out a simple form** using the `application/x-www-form-urlencoded` option within an API client of your choice.
 2. **Compiling a Status List payload yourself** using the `application/json` option within an API client of your choice.
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential-status/create/unencrypted" method="post" %}
@@ -57,16 +61,7 @@ Using the `/credential-status/create/unencrypted` API, users have two options fo
 
 This is the easiest way to create unencrypted Status Lists on cheqd and is recommended for users who are not overly familiar with compiling JSON objects.&#x20;
 
-Using the `application/x-www-url-form-encoded` option, users are able to choose between the following variables and options to create an unencrypted Status List on-ledger:
-
-<details>
-
-<summary>statusPurpose (required)</summary>
-
-* revocation (creates a Status List where each entry refers to revocation status)
-* suspension (creates a Status List where each entry refers to suspension status. Note that suspended Credentials may become unsuspended).
-
-</details>
+Using the `application/x-www-form-urlencoded` option, users are able to choose between the following variables and options to create an unencrypted Status List on-ledger:
 
 <details>
 
@@ -96,7 +91,7 @@ employmentCredentialRevocationList
 
 <summary>length (optional)</summary>
 
-The length of the Status List to be created. The default and minimum length is 140000 which is 16kb. For example:
+The length of the Status List to be created. The default and minimum length is 131072, and the maximum is 1048576. To set a length, use the `application/json` option: form requests with a `length` are refused. For example:
 
 ```json
 140000
@@ -108,9 +103,9 @@ The length of the Status List to be created. The default and minimum length is 1
 
 <summary>encoding (optional)</summary>
 
-The encoding format of the encrypted StatusList DID-Linked Resource to be created.&#x20;
+The encoding format of the Status List DID-Linked Resource to be created.&#x20;
 
-* base64url
+* base64url (the only option for `BitstringStatusList`)
 * base64
 * hex
 
@@ -132,21 +127,26 @@ A user set value to represent the version of the Status List. For example:
 
 <summary>alsoKnownAs (optional)</summary>
 
-A user set field to assign a set of alternative URIs where the DID-Linked Resource can be fetched from. For example:
+A user set field to assign a set of alternative URIs where the DID-Linked Resource can be fetched from. This is a list of objects, each with a `uri` and a `description`. For example:
 
 ```json
-https://www.foo.com
+[
+  {
+    "uri": "https://www.foo.com",
+    "description": "Copy on our website"
+  }
+]
 ```
 
 </details>
 
 ### Option 2. Publish a JSON payload yourself
 
-Instead of using simple form variables, you can create an encrypted Status List using a JSON payload yourself using the `application/json` option on the Swagger UI.&#x20;
+Instead of using simple form variables, you can create an unencrypted Status List using a JSON payload yourself using the `application/json` option on the Swagger UI.&#x20;
 
 #### Request format
 
-An example of the JSON payload needed to be submitted is below:
+An example of the JSON payload needed to be submitted is below. Send `listType` and `statusPurpose` as query parameters, as in Step 3:
 
 ```json
 {

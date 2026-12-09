@@ -1,8 +1,13 @@
 ---
 description: How a Verifier pays an Issuer to decrypt an encrypted Status List.
+hidden: true
 ---
 
 # Create Verifier Pays Issuer flow
+
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
 
 cheqd Studio supports payments for verifying Credential Status. This is an innovative feature that is also commonly known as cheqd's Payment Rails. Using the API in this tutorial, there are multiple ways for a Verifier to pay an Issuer to unlock and verify a Credential's status.
 
@@ -16,7 +21,7 @@ A Verifier will need a cheqd Studio account to take advantage of the `/credentia
 
 Using the `/credential-status/check` API, users have two options for checking whether a particular Credential index is revoked or suspended:
 
-1. **Filling out a simple form** using the `application/x-www-url-form-encoded` option on the Swagger UI.
+1. **Filling out a simple form** using the `application/x-www-form-urlencoded` option on the Swagger UI.
 2. **Compiling the JSON transaction yourself** using the `application/json` option on the Swagger UI.
 
 This is the easiest way to check whether a particular credential index is revoked or suspended.
@@ -25,7 +30,7 @@ This is the easiest way to check whether a particular credential index is revoke
 [Broken link](broken-reference)
 {% endopenapi-operation %}
 
-&#x20;Using the `application/x-www-url-form-encoded` option on the Swagger UI, users are able to choose between the following variables to compile your DID:
+&#x20;Using the `application/x-www-form-urlencoded` option on the Swagger UI, users are able to choose between the following variables to compile your DID:
 
 <details>
 
@@ -93,7 +98,7 @@ If there is sufficient CHEQ in the account of the Verifier, this will automatica
 
 ### Step 3: Hit the API
 
-In the same action, the Credential Service will perform a verification check on the Credential Status and pay the issuer the fee specified in the Payment Conditions.
+In the same action, cheqd Studio will perform a verification check on the Credential Status and pay the issuer the fee specified in the Payment Conditions.
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential-status/check" method="post" %}
 [Broken link](broken-reference)
