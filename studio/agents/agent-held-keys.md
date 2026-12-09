@@ -70,7 +70,7 @@ The response is `201`:
   "typ": "studio-agent-key-proof+jwt",
   "alg": "EdDSA",
   "claims": {
-    "aud": "<the cheqd Studio API address>",
+    "aud": "https://studio-api.cheqd.net",
     "acct": "<your account id>",
     "sub": "<agentId>",
     "purpose": "register",
