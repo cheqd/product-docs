@@ -2,9 +2,14 @@
 description: >-
   Charge for Verifiable Credentials using encrypted DID-Linked Resources (DLRs)
   with Access Control Conditions, and build Verifier-pays-Issuer payment flows.
+hidden: true
 ---
 
 # ♻️ Charge for Verifiable Credentials
+
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
 
 Credential Payments brings a significant evolution to the Verifiable Credentials landscape, allowing **verifiers to directly pay issuers to unlock Credential Status information**. Underneath the hood, we've engineered a robust and secure payment flow that streamlines the end-to-end payment process, with accuracy, speed, and cryptographic integrity.
 

@@ -1,26 +1,69 @@
 ---
 description: >-
-  Use the testnet faucet to top up your testnet wallet and start using cheqd's
-  identity functionality.
+  Request testnet CHEQ for any cheqd testnet address from cheqd Studio, in the
+  portal or through the API.
 ---
 
 # Testnet Faucet
 
-> 🛠️ **Github repository**: [cheqd/faucet-ui](https://github.com/cheqd/faucet-ui)
+The cheqd testnet faucet gives app developers and node operators free testnet CHEQ, so they can try cheqd's identity functionality without buying mainnet CHEQ.
 
-The [cheqd testnet faucet](https://testnet-faucet.cheqd.io/) is a self-serve site that allows app developers and node operators who want to try out our identity functionality or node operations to request test CHEQ tokens, without having to spend money to acquire “real” CHEQ tokens on mainnet.
+The faucet is part of [cheqd Studio](https://studio.cheqd.net/). It can fund **any cheqd testnet address**, including a wallet you created yourself for the cheqd SDK, Veramo, Credo or ACA-Py, not only the address tied to your Studio account.
 
-We built this using [Cloudflare Pages](https://developers.cloudflare.com/pages/) as it provides a fast way to create serverless applications which are able to scale up and down dynamically depending on traffic, especially for something such as a testnet faucet which may not receive consistent levels of traffic. The backend for this faucet works using an existing [CosmJS faucet app](https://github.com/cosmos/cosmjs/tree/main/packages/faucet) to handle requests, run using a Digital Ocean app wrapped in a Dockerfile.
+## Before you start
 
-## Get started
+* **A cheqd Studio account.** [Sign up for cheqd Studio](https://studio.cheqd.net/). New accounts start on a 30-day trial of the Basic plan, with no card needed.
+* **An active Basic or Build plan, or that trial.** Without one, faucet requests return `403`.
+* **A cheqd testnet address** (`cheqd1…`) if you want to fund your own wallet. See [Setup the cheqd SDK](../../advanced/sdk/setup-the-cheqd-sdk.md), or set up a [Keplr](../wallets/keplr-setup.md) wallet.
 
-<table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Testnet Faucet</strong></mark></td><td>Click here to add test CHEQ tokens to your cheqd address and account. </td><td><a href="https://testnet-faucet.cheqd.io/">https://testnet-faucet.cheqd.io/</a></td></tr></tbody></table>
+## Request tokens in cheqd Studio
 
-## **Why is this valuable?**
+1. Log in to [cheqd Studio](https://studio.cheqd.net/).
+2. In the left menu, open **Account** and select **Balances and faucet**.
+3. Under **Send to**, choose **My account** to fund your Studio testnet account. To fund your own wallet, choose **A different address** and enter its `cheqd1…` address.
+4. Choose an amount, or leave the suggested one, and request the tokens.
 
-This solution:
+## Request tokens through the API
 
-1. Helps to keep the team focused on building, as no longer do we need to dedicate time for manually responding to requests for tokens.
-2. Creates a far more cost effective way of handling tesnet token distributions
-3. Can be utilised by developers to test cheqd functionality far more efficiently
-4. Can be used by other Cosmos projects to reduce operational overheads and reduce headaches around distributing testnet tokens
+Call `POST /account/faucet` with an API key from your Studio account (see [API keys](../../getting-started/studio/api-keys.md)):
+
+```bash
+curl -X POST https://studio-api.cheqd.net/account/faucet \
+  -H "x-api-key: $STUDIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"address": "cheqd1...", "amount": 10000}'
+```
+
+Both fields are optional:
+
+* `address`: the cheqd testnet address to fund. If you leave it out, your Studio testnet account is funded.
+* `amount`: in CHEQ. If you leave it out, 10,000 CHEQ is sent, or less if a limit below leaves less room.
+
+The response shows the amount sent and the quota you have left.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Testnet CHEQ per Studio account per calendar month (UTC), across all addresses | 100,000 |
+| Most an address can hold for the faucet to top it up | 100,000 |
+| Amount sent when none is requested | 10,000 |
+| Time between requests from one account | 10 seconds |
+
+New Studio accounts start with no testnet CHEQ. If you use **Get started** to register an agent, or to issue credentials without an SDK, the portal requests 10,000 testnet CHEQ for your Studio account once. This counts towards your monthly limit. Otherwise nothing is sent automatically, because you may want to fund a wallet of your own. The Studio dashboard links to **Balances and faucet**.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `400` | The address is not a valid cheqd address, or the amount is not a positive number |
+| `401` | No valid login or API key |
+| `403` | No active Basic or Build plan or trial, or the plan does not include the faucet |
+| `429` | Monthly quota used up, or a request too soon after the last one. The `Retry-After` header gives the seconds to wait |
+| `502` or `504` | The faucet did not answer. A `504` request may still have been processed, so check the balance before retrying |
+
+The full reference is in the [cheqd Studio API documentation](https://studio-api.cheqd.net/swagger/).
+
+## Legacy faucet
+
+The testnet faucet used to be a standalone site at `testnet-faucet.cheqd.io`. That site is no longer public. Information about it is kept in the [Legacy Testnet Faucet (archived)](testnet-faucet-legacy.md) page.

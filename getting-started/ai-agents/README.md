@@ -12,7 +12,7 @@ cheqd Trust Registries can be designed and built by companies that create AI age
 
 ## What are Trust Registries for AI Agents? <a href="#hierarchy-examples" id="hierarchy-examples"></a>
 
-Trust Registries play a critical role in establishing trust for AI Agents. Acting as authoritative databases, they can **verify the AI Agent is accredited and authorised** to carry out certain actions, ensuring transparency and accountability.
+Trust Registries play a critical role in establishing trust for AI Agents. Acting as authoritative databases, they can **verify the AI Agent is accredited and authorized** to carry out certain actions, ensuring transparency and accountability.
 
 Here’s how they support the AI ecosystem:
 
@@ -56,9 +56,13 @@ In our model for AI Agents, each organisation in the trust hierarchy is able to 
 
 The following diagram shows an example of how an AI Agent Creator can accredit two AI Agents lower in the hierarchy:
 
-<figure><img src="../../.gitbook/assets/AI Agent Trust Registries.jpg" alt=""><figcaption><p>Root DID (rTAO) accrediting or authorising sub-DIDs (TAOs)</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/AI Agent Trust Registries.jpg" alt=""><figcaption><p>Root DID (rTAO) accrediting or authorizing sub-DIDs (TAOs)</p></figcaption></figure>
 
 Through this type of relationship, an AI Agent can prove that it is accredited by an AI Agent Creator through presenting the Verifiable Accreditation, which is stored on the cheqd blockchain.
+
+A Trust Registry establishes that an agent is accredited. It does not, by itself, prove that any single message or payment mandate in transit actually came from that accredited agent's key. For that per-message, per-mandate proof, see [Agent Toolkit (A2A / AP2)](../../sdk/agent-toolkit/) — a DID-anchored binding for the A2A and AP2 protocols, complementary to the Trust Registry model above.
+
+To register an agent and give it signed permissions and spending limits, see [Manage AI Agents](../../studio/agents/) in cheqd Studio.
 
 Similarly, an AI Agent creator can prove that it is also trustworthy, demonstrating that it is a real actor rather than a fraudulent actor. In the diagram below, a Governance Authority (such as an accreditation body for AI Agent Creators) can accredit AI Agent Creators directly.
 

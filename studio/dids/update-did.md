@@ -8,7 +8,7 @@ Users are able to update DID Documents for various reasons, such as to include a
 
 With the `/did/update` API, users are able to input either:
 
-1. &#x20;The specific section(s) of the DID Document to be updated; or
+1. &#x20;The specific section(s) of the DID Document to be updated (`service`, `verificationMethod` or `authentication`); or
 2. The full updated DID Document body.
 
 {% hint style="info" %}
@@ -29,7 +29,7 @@ To update individual sections of the DID Document, users are able to pass only t
         "id": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#website",
         "type": "LinkedDomains",
         "serviceEndpoint": [
-          "https:example.com"
+          "https://example.com"
         ]
       }
     ]
@@ -40,33 +40,41 @@ The above request format will replace the `service` section of the existing DID 
 
 #### Rotate Keys
 
-Users may regularly want to rotate the keys used to control the DID. Like with the `service` section above, users are able to pass the sections of the DID Document that include the rotated keys, usually contained within the`verificationMethod` and `authentication` sections.
+Users may regularly want to rotate the keys used to control the DID. First, [create the new key](create-identity-keys.md) in the same cheqd Studio account. Studio can only sign with keys that your account holds.
 
-{% hint style="info" %}
-Other sections such as `keyAgreement`, `capabilityInvocation`, `capabilityDelegation`, `assertionMethod`, etc. may also be updated via this method
-{% endhint %}
+Then pass the full DID Document with the new key in `verificationMethod`, `authentication` and `assertionMethod`. DIDs created by cheqd Studio list their key under `assertionMethod` too, and credentials are signed with that key.
 
 ```json
 {
-  "did": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881",
-  "verificationMethod": [
-     {
-       "id":"did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-2",
-       "type":"Ed25519VerificationKey2018",
-       "controller":"did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881",
-       "publicKeyBase58":"4sjwZ3VGWupJ26ytxjhU6LhjKiPrHV5reZbaNseyHtf8"
-     }
-  ],
-  "authentication": [
-       "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-2"
-  ]
+  "didDocument": {
+    "@context": [
+      "https://www.w3.org/ns/did/v1",
+      "https://w3id.org/security/suites/ed25519-2018/v1"
+    ],
+    "id": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881",
+    "controller": [
+      "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-2",
+        "type": "Ed25519VerificationKey2018",
+        "controller": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881",
+        "publicKeyBase58": "4sjwZ3VGWupJ26ytxjhU6LhjKiPrHV5reZbaNseyHtf8"
+      }
+    ],
+    "authentication": [
+      "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-2"
+    ],
+    "assertionMethod": [
+      "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-2"
+    ]
+  }
 }
 ```
 
-The example above will rotate the keys that control the DID Document, updating the DID Document's `verificationMethod` and `authentication` sections accordingly.&#x20;
-
 {% hint style="info" %}
-Any top level section of the DID Document may be updated this way, including the likes of `alsoKnownAs`, `assertionMethod`, `capabilityDelegation`, etc.&#x20;
+To update any other section, such as `alsoKnownAs`, `assertionMethod`, `keyAgreement` or `capabilityDelegation`, pass the full DID Document. They cannot be updated on their own.&#x20;
 {% endhint %}
 
 ### Pass full updated DID Document body
@@ -95,6 +103,9 @@ Users may alternatively want to update the DID Document body in full, and pass t
     "authentication": [
       "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-1"
     ],
+    "assertionMethod": [
+      "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#key-1"
+    ],
     "service": [
       {
         "id": "did:cheqd:mainnet:71e24492-e62c-4e55-a581-007a6e36e881#website",
@@ -108,7 +119,7 @@ Users may alternatively want to update the DID Document body in full, and pass t
 }
 ```
 
-This method may be better for users wanting to update larger portions of the DID Document, or for having full visibility over the updated body.
+The document you pass replaces the existing one, so include every section you want to keep. This method may be better for users wanting to update larger portions of the DID Document, or for having full visibility over the updated body.
 
 ## Get started with the API below
 

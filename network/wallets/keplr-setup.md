@@ -105,9 +105,11 @@ In order to see $CHEQ in your Keplr wallet, you’ll need to follow the steps be
 
 ### Requesting CHEQ Testnet tokens
 
-1. Go to the [cheqd testnet faucet](https://testnet-faucet.cheqd.io/)
-2. Select `start`
-3. Enter the cheqd wallet address you'd like to use
-4. Select `continue`
-5. You'll now recieve cheqd testnet tokens
-6. You can also go to the [cheqd testnet explorer](https://testnet-explorer.cheqd.io/) to confirm the tokens have been sent
+1. Log in to [cheqd Studio](https://studio.cheqd.net/).
+2. In the left menu, open **Account** and select **Balances and faucet**.
+3. Under **Send to**, choose **A different address** and enter your Keplr `cheqd1…` address, then request testnet CHEQ tokens.
+4. You can also go to the [cheqd testnet explorer](https://testnet-explorer.cheqd.io/) to confirm the tokens have been sent
+
+{% hint style="info" %}
+The faucet needs an active Basic or Build plan, or the 30-day trial that new accounts start with. See [Testnet Faucet](../tools/testnet-faucet.md) for limits.
+{% endhint %}

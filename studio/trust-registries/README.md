@@ -9,6 +9,8 @@ description: >-
 
 Trust Registries enable a Relying Party to determine the authenticity and authorization of a legal entity within a digital credential ecosystem. Trust Registries are crucial to establish for production environments, because they allow relying parties to make informed decisions on whether to trust the credentials they receive.
 
+<figure><img src="../../.gitbook/assets/Introduction to Trust Registries.png" alt=""><figcaption><p>Diagram showing how cheqd trust registries are referenced</p></figcaption></figure>
+
 cheqd has **pioneered a industry-leading trust registry solution**, allowing users to **create hierarchical chains of trust, with each trust registry entry being DID-Resolvable**.
 
 ## cheqd’s Trust Registry Model
@@ -26,7 +28,7 @@ cheqd enables you to build **Decentralized Trust Chains** — a powerful model f
 
 Using cheqd’s flexible **DID** and **DID-Linked Resource** architecture, trust is established through a chain of cryptographically verifiable credentials:
 
-* **Root Authorisations** define the governance framework and root of trust
+* **Root Authorizations** define the governance framework and root of trust
 * **Verifiable Accreditations** delegate authority to trusted organisations
 * 🏷**Verifiable Attestations** **(Credentials)** are issued by accredited entities to end users
 
@@ -40,7 +42,7 @@ Before you begin building, we recommend familiarising yourself with how Decentra
 
 Use **cheqd Studio APIs** to define, issue, and publish trust registry entries:
 
-* Create and manage **Root Authorisations**, **Accreditations**, and **Attestations**
+* Create and manage **Root Authorizations**, **Accreditations**, and **Attestations**
 * Resolve trust chains in real time using standard DID resolution
 * Anchor trust registries on-chain while keeping business logic off-chain
 

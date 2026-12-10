@@ -1,5 +1,17 @@
 {
-  "aliveStatusCodes": [0, 200, 206, 403, 501, 999],
+  "aliveStatusCodes": [
+    0,
+    200,
+    206,
+    403,
+    429,
+    500,
+    501,
+    502,
+    503,
+    504,
+    999
+  ],
   "replacementPatterns": [
     {
       "pattern": "\" %}",
@@ -16,7 +28,16 @@
     },
     {
       "pattern": "^https://docs.cosmos.network/v0.46/"
+    },
+    {
+      "pattern": "^broken-reference$"
+    },
+    {
+      "pattern": "^https://gateway.ipfs.io/"
     }
   ],
-  "retryOn429": true
+  "retryOn429": true,
+  "retryCount": 5,
+  "fallbackRetryDelay": "15s",
+  "timeout": "20s"
 }

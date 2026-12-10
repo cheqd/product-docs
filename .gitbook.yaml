@@ -3,3 +3,9 @@ root: ./
 structure:  
     readme: README.md  
     summary: SUMMARY.md
+
+redirects:
+    getting-started/studio/changelog: getting-started/studio/README.md
+    network/wallets/setup-leap-wallet: network/wallets/keplr-setup.md
+    network/wallets/setup-leap-wallet/testnet: network/wallets/keplr-setup.md
+    network/wallets/migrate: network/wallets/keplr-setup.md

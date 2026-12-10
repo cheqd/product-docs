@@ -4,25 +4,11 @@ description: >-
   (DIDs), DID-Linked Resources (DLRs) and Credentials.
 cover: ../.gitbook/assets/walt.id logo.png
 coverY: 0
-layout:
-  cover:
-    visible: true
-    size: hero
-  title:
-    visible: true
-  description:
-    visible: true
-  tableOfContents:
-    visible: true
-  outline:
-    visible: true
-  pagination:
-    visible: true
 ---
 
 # 🫐 Walt.id Community Stack
 
-Community Stack[ is an Open Source SDK from walt.id](https://walt.id/ssi-kit) which supports cheqd functionality, and other identity networks, via REST API calls or through a native CLI tool. &#x20;
+Community Stack[ is an Open Source SDK from walt.id](https://walt.id/community-stack) which supports cheqd functionality, and other identity networks, via REST API calls or through a native CLI tool. &#x20;
 
 ## Key Features
 
