@@ -12,7 +12,7 @@ The user is required to **Log In** to our **cheqd Studio** portal and then acces
 
 Go to **cheqd Studio** and choose **Create account**. New accounts start with a free 30-day trial.
 
-<table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>cheqd Studio</strong></mark></td><td>Create your account. You can then create API keys and use the testnet faucet.</td><td><a href="https://studio.cheqd.net/?action=register">https://studio.cheqd.net/?action=register</a></td></tr></tbody></table>
+<table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>cheqd Studio</strong></mark></td><td>Create your account. You can then create API keys and use the testnet faucet.</td><td><a href="https://studio.cheqd.net/?action=register&amp;source=docs-studio">https://studio.cheqd.net/?action=register</a></td></tr></tbody></table>
 
 ## Step 2: Create your account
 

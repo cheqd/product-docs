@@ -42,7 +42,7 @@ If an account has too little CHEQ to pay the fee, API calls such as creating a D
 <summary>Testnet</summary>
 
 * A new cheqd Studio account starts with no testnet CHEQ. If you use **Get started** to register an agent, or to issue credentials without an SDK, the portal requests 10,000 testnet CHEQ for you once. Otherwise, follow the step below to fund your account.
-* Add free CHEQ tokens to your account [via our Testnet Faucet](../../network/tools/testnet-faucet.md). Log in to [cheqd Studio](https://studio.cheqd.net/), open **Account** in the left menu, select **Balances and faucet** and request testnet tokens. Choose **My account** to fund your cheqd Studio testnet account, or **A different address** to fund another cheqd testnet address. The faucet needs an active Basic or Build plan, or the trial.
+* Add free CHEQ tokens to your account [via our Testnet Faucet](../../network/tools/testnet-faucet.md). Log in to [cheqd Studio](https://studio.cheqd.net/?source=docs-studio), open **Account** in the left menu, select **Balances and faucet** and request testnet tokens. Choose **My account** to fund your cheqd Studio testnet account, or **A different address** to fund another cheqd testnet address. The faucet needs an active Basic or Build plan, or the trial.
 
 </details>
 

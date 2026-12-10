@@ -180,7 +180,7 @@ You need to configure this in under `didManager` section as shown above, where y
 
 ### 2.6. Fund your testnet account
 
-The account behind `cosmosPayerMnemonic` pays for every transaction, so it needs testnet CHEQ. Request it from the [Testnet Faucet](../../../network/tools/testnet-faucet.md) in cheqd Studio, using that account's `cheqd1…` address. To see the account in a wallet, [add cheqd Testnet to Keplr](../../../network/wallets/keplr-setup.md#setup-up-a-testnet-wallet-and-get-testnet-tokens) with the same mnemonic.
+The account behind `cosmosPayerMnemonic` pays for every transaction, so it needs testnet CHEQ. Request it from the [Testnet Faucet](../../../network/tools/testnet-faucet.md) in [cheqd Studio](https://studio.cheqd.net/?source=docs-veramo), using that account's `cheqd1…` address. To see the account in a wallet, [add cheqd Testnet to Keplr](../../../network/wallets/keplr-setup.md#setup-up-a-testnet-wallet-and-get-testnet-tokens) with the same mnemonic.
 
 ### 2.7. Save the `agent.yml` file and exit
 

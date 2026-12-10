@@ -11,7 +11,7 @@ The purpose of this document is to outline how someone can create a Resource on 
 ## Pre-requisites
 
 1. Install the latest stable cheqd-node CLI, either as a [standalone binary](https://github.com/cheqd/cheqd-node/releases/latest) or [Docker container image](https://github.com/cheqd/cheqd-node/pkgs/container/cheqd-node).
-2. Acquire test CHEQ tokens through [our testnet faucet](https://studio.cheqd.net/) under **Account** > **Balances and faucet** in cheqd Studio (if creating it on our testnet), or [CHEQ tokens](https://app.osmosis.zone/?from=OSMO\&to=CHEQ) (if you plan on creating it on mainnet). The faucet funds any cheqd testnet address: change the address in the form to your own. See [Testnet Faucet](../../../network/tools/testnet-faucet.md).
+2. Acquire test CHEQ tokens through [our testnet faucet](https://studio.cheqd.net/?source=docs-node-cli) under **Account** > **Balances and faucet** in cheqd Studio (if creating it on our testnet), or [CHEQ tokens](https://app.osmosis.zone/?from=OSMO\&to=CHEQ) (if you plan on creating it on mainnet). The faucet funds any cheqd testnet address: change the address in the form to your own. See [Testnet Faucet](../../../network/tools/testnet-faucet.md).
 
 ## Creating a new Resource linked to a DID
 
