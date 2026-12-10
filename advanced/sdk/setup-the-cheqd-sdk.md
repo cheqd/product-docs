@@ -59,7 +59,7 @@ Run it once with `npx tsx wallet.ts`. Never commit `.env`, and never paste its c
 
 Then fund the address with testnet CHEQ:
 
-1. [Sign up for cheqd Studio](https://studio.cheqd.net/?action=register) if you have not already. New accounts start a 30-day trial that includes the faucet.
+1. [Sign up for cheqd Studio](https://studio.cheqd.net/?action=register&source=docs-cheqd-sdk) if you have not already. New accounts start a 30-day trial that includes the faucet.
 2. Open **Account** > **Balances and faucet**, choose **A different address**, paste the address printed above and request tokens. The [Testnet Faucet](../../network/tools/testnet-faucet.md) page also covers the API.
 
 A new account does not exist on chain until it has received tokens; until then the SDK throws `Account 'cheqd1…' does not exist on chain`.

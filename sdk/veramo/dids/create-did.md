@@ -337,7 +337,7 @@ If your transaction is successful, you'll receive a success message along with t
 
 ### Troubleshooting
 
-1. If you are using testnet, top up your testnet balance from the [Testnet Faucet](../../../network/tools/testnet-faucet.md) in cheqd Studio (**Account** > **Balances and faucet**). It funds any cheqd testnet address.
+1. If you are using testnet, top up your testnet balance from the [Testnet Faucet](../../../network/tools/testnet-faucet.md) in [cheqd Studio](https://studio.cheqd.net/?source=docs-veramo) (**Account** > **Balances and faucet**). It funds any cheqd testnet address.
 2. You can also [add cheqd testnet to Keplr](../../../network/wallets/keplr-setup.md#setup-up-a-testnet-wallet-and-get-testnet-tokens) to see your balance.
 3. If you are using mainnet, you can [purchase CHEQ tokens here](https://cheqd.io/buy).
 4. Check out our [troubleshooting guide for DID Operations](troubleshooting.md) to see common errors and fixes.
