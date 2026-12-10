@@ -8,17 +8,17 @@ description: >-
 
 The cheqd testnet faucet gives app developers and node operators free testnet CHEQ, so they can try cheqd's identity functionality without buying mainnet CHEQ.
 
-The faucet is part of [cheqd Studio](https://studio.cheqd.net/). It can fund **any cheqd testnet address**, including a wallet you created yourself for the cheqd SDK, Veramo, Credo or ACA-Py, not only the address tied to your Studio account.
+The faucet is part of [cheqd Studio](https://studio.cheqd.net/?source=docs-faucet). It can fund **any cheqd testnet address**, including a wallet you created yourself for the cheqd SDK, Veramo, Credo or ACA-Py, not only the address tied to your Studio account.
 
 ## Before you start
 
-* **A cheqd Studio account.** [Sign up for cheqd Studio](https://studio.cheqd.net/). New accounts start on a 30-day trial of the Basic plan, with no card needed.
+* **A cheqd Studio account.** [Sign up for cheqd Studio](https://studio.cheqd.net/?action=register&source=docs-faucet). New accounts start on a 30-day trial of the Basic plan, with no card needed.
 * **An active Basic or Build plan, or that trial.** Without one, faucet requests return `403`.
 * **A cheqd testnet address** (`cheqd1…`) if you want to fund your own wallet. See [Setup the cheqd SDK](../../advanced/sdk/setup-the-cheqd-sdk.md), or set up a [Keplr](../wallets/keplr-setup.md) wallet.
 
 ## Request tokens in cheqd Studio
 
-1. Log in to [cheqd Studio](https://studio.cheqd.net/).
+1. Log in to [cheqd Studio](https://studio.cheqd.net/?source=docs-faucet).
 2. In the left menu, open **Account** and select **Balances and faucet**.
 3. Under **Send to**, choose **My account** to fund your Studio testnet account. To fund your own wallet, choose **A different address** and enter its `cheqd1…` address.
 4. Choose an amount, or leave the suggested one, and request the tokens.
