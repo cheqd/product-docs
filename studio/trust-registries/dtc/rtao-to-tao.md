@@ -76,7 +76,7 @@ The example below shows a Verifiable Accreditation that is issued by an rTAO to 
 {
   "@context": [
     "https://www.w3.org/2018/credentials/v1",
-    "https://schema.org/schema.jsonld",
+    "https://schema.org",
     "https://veramo.io/contexts/profile/v1"
   ],
   "issuer": {
