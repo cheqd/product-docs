@@ -63,6 +63,7 @@ cheqd Studio makes a new key of the same type and updates the agent's DID on the
 After you replace a key:
 
 * **Spending mandates** stay bound to the P-256 key they were issued for. If you replaced that key, revoke each mandate and issue it again.
+* **Keys the agent holds itself** are not in the DID, so this does not change them. To replace one, see [Keys the Agent Holds](agent-held-keys.md#replace-a-key).
 * **Agent card:** publish a new version, so that it is signed with the new key.
 * **Your agent:** if it has its own copy of the old key, give it the new one.
 * **Partners:** tell anyone who saved the old public key.

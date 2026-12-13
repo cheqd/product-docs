@@ -168,7 +168,7 @@ const agent = new Agent({
 The `cosmosPayerSeed` can be a 32-bit seed value or mnemonic. You can manage the account in a Cosmos wallet such as Keplr: see [Setup Keplr Wallet](../../network/wallets/keplr-setup.md).
 
 {% hint style="info" %}
-**Fund the account behind `cosmosPayerSeed` on testnet.** A new address does not exist on chain until it holds CHEQ. Request testnet CHEQ for its `cheqd1…` address from the [Testnet Faucet](../../network/tools/testnet-faucet.md) in cheqd Studio, which funds any cheqd testnet address.
+**Fund the account behind `cosmosPayerSeed` on testnet.** A new address does not exist on chain until it holds CHEQ. Request testnet CHEQ for its `cheqd1…` address from the [Testnet Faucet](../../network/tools/testnet-faucet.md) in [cheqd Studio](https://studio.cheqd.net/?source=docs-credo), which funds any cheqd testnet address.
 {% endhint %}
 
 ## Next steps

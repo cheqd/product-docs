@@ -12,7 +12,7 @@ You can do this in the portal, under **Agents** in the left menu, or with the `/
 
 ## Get started
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Register an Agent</strong></mark></td><td>Create the agent's identifier, issue its acts-for credential and publish its agent card.</td><td><a href="register-agent.md">register-agent.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Set Limits and Permissions</strong></mark></td><td>Issue tool scopes and spending mandates, and bind payment addresses.</td><td><a href="set-permissions.md">set-permissions.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Change or Stop an Agent</strong></mark></td><td>Replace keys, change an expiry date, and suspend, revoke or delete.</td><td><a href="manage-agent.md">manage-agent.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>Register an Agent</strong></mark></td><td>Create the agent's identifier, issue its acts-for credential and publish its agent card.</td><td><a href="register-agent.md">register-agent.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Set Limits and Permissions</strong></mark></td><td>Issue tool scopes and spending mandates, and bind payment addresses.</td><td><a href="set-permissions.md">set-permissions.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Change or Stop an Agent</strong></mark></td><td>Replace keys, change an expiry date, and suspend, revoke or delete.</td><td><a href="manage-agent.md">manage-agent.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Keys the Agent Holds (Preview)</strong></mark></td><td>Let the agent register a key it keeps itself, and bind its mandates and delegations to it.</td><td><a href="agent-held-keys.md">agent-held-keys.md</a></td></tr><tr><td><mark style="color:blue;"><strong>KYA-OS Delegations (Preview)</strong></mark></td><td>Issue a delegation bound to the agent's key, and check it on an MCP server.</td><td><a href="kya-os-delegations.md">kya-os-delegations.md</a></td></tr></tbody></table>
 
 ## What an agent can have
 
@@ -24,6 +24,9 @@ You can do this in the portal, under **Agents** in the left menu, or with the `/
 | Tool scope | The tools the agent may call | Your organisation |
 | Spending mandate | What the agent may spend, as an AP2 open mandate | Your organisation |
 | Payment address | A wallet address that the agent says it pays from | The agent |
+| KYA-OS delegation (preview) | The scopes the agent may use on KYA-OS servers | Your organisation |
+
+The agent can also register [keys that it holds itself](agent-held-keys.md) (preview). Its spending mandates and KYA-OS delegations are then bound to those keys.
 
 The last four are SD-JWT credentials. Each one has an entry in a [Token Status List](../status-lists/token-status-list/) on the ledger, so that it can be revoked.
 
