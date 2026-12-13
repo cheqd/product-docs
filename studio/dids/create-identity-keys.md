@@ -31,18 +31,17 @@ Without keys, you can’t:
 
 ## Step 1: Choose Your Key Type
 
-cheqd Studio supports two cryptographic key types for identity operations:
+The `/key/create` API creates keys of one type:
 
-| Key Type    | Use Case / Notes                                                                                                                                                        |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Ed25519`   | The default and recommended key type for most DID and Verifiable Credential operations. Fast, secure, and widely supported across agent frameworks.                     |
-| `secp256k1` | A widely adopted elliptic curve used in blockchain ecosystems (e.g. Bitcoin, Ethereum). Useful for cross-chain identity interoperability or aligning with Web3 wallets. |
+| Key Type  | Use Case / Notes                                                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Ed25519` | The default key type for DID and Verifiable Credential operations. Fast, secure, and widely supported across agent frameworks. |
 
-> ✅ Choose `Ed25519` for identity-specific use cases. Use `secp256k1` if you need compatibility with blockchain-based tooling, wallets, or ecosystems that already rely on this curve.
+Any other `type`, such as `Secp256k1`, returns `400`.
 
 ## Step 2: Hit the API below
 
-Use the API below to create and generate your new identity key pair of either type `Ed25519` or `secp256k1.`
+Use the API below to create and generate your new `Ed25519` identity key pair.
 
 {% openapi-operation spec="cheqd-studio-api" path="/key/create" method="post" %}
 [Broken link](broken-reference)
@@ -52,10 +51,10 @@ Use the API below to create and generate your new identity key pair of either ty
 
 If you've already generated a key pair using cheqd Studio and want to **retrieve, reference or use it later**, you can do so by referencing its **Key ID (`kid`)**. This is useful for:
 
-* Recovering key material generated earlier (e.g., to construct a DID or sign a credential)
+* Looking up the public key of a key pair generated earlier (e.g., to construct a DID)
 * Working with shared or externally provisioned keys
 * Avoiding duplicate key creation when managing identities programmatically
 
-{% openapi src="https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json" path="/key/read/{kid}" method="get" expanded="true" %}
-[https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json](https://raw.githubusercontent.com/cheqd/credential-service/main/src/static/swagger-api.json)
+{% openapi src="https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json" path="/key/read/{kid}" method="get" expanded="true" %}
+[https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json](https://raw.githubusercontent.com/cheqd/studio/main/src/static/swagger-api.json)
 {% endopenapi %}

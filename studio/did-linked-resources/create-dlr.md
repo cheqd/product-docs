@@ -45,11 +45,10 @@ Save this file locally and call it something like `resource.json.`
 
 ## Step 4: Encode the file
 
-Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Unix systems, you can use the following command input:
+Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Linux, you can use the following command. On macOS, use `base64 -i resource.json` instead:
 
 ```bash
 $ base64 -w 0 resource.json
-<path-to-the-resource-file>
 ```
 
 Expected output:
@@ -64,6 +63,8 @@ SGVsbG8sIHdvcmxk
 Resources are grouped by having identical **names** and **types**. This means if you want to create a new version of the same Resource, you will need to **specify the same name and type in the following request**.&#x20;
 
 ## Step 6: Populate the request inputs and hit the API
+
+Set `encoding` to the encoding you used in Step 4. The command above gives `base64`.
 
 {% openapi-operation spec="cheqd-studio-api" path="/resource/create/{did}" method="post" %}
 [Broken link](broken-reference)

@@ -10,21 +10,21 @@ The `/credential-status/search` API allows users to search for specific entries 
 
 ## Step 1: Set Status List Search Filters
 
-Users are able to filter by:
+All four query parameters are required:
 
 <details>
 
 <summary>did (required)</summary>
 
-The is the DID of the publisher of the Status List. The Status List entries will be DID-Linked Resources associated with this DID.
+This is the DID of the publisher of the Status List. The Status List entries will be DID-Linked Resources associated with this DID.
 
 </details>
 
 <details>
 
-<summary>statusPurpose</summary>
+<summary>statusPurpose (required)</summary>
 
-The is the type of Status List to be queried. The options are:
+This is the type of Status List to be queried. The options are:
 
 * revocation
 * suspension
@@ -33,9 +33,20 @@ The is the type of Status List to be queried. The options are:
 
 <details>
 
-<summary>statusListName</summary>
+<summary>statusListName (required)</summary>
 
-The is the name of the Status List. Alongside the statusPurpose, this will uniquely identify a version of the Status List.
+This is the name of the Status List. Alongside the statusPurpose, this will uniquely identify a version of the Status List.
+
+</details>
+
+<details>
+
+<summary>listType (required)</summary>
+
+This is the format of the Status List. The options are:
+
+* BitstringStatusList
+* StatusList2021
 
 </details>
 

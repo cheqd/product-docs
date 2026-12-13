@@ -1,8 +1,13 @@
 ---
 description: Understand how privacy is protected throughout the credential payment flow.
+hidden: true
 ---
 
 # Privacy Considerations
+
+{% hint style="warning" %}
+**Encrypted status lists are not supported in cheqd Studio for now.** Creating one returns `410`. Create an [unencrypted status list](../../status-lists/bitstring-status-list/create-status-list.md) instead. This page is kept for reference.
+{% endhint %}
 
 ## Privacy considerations
 

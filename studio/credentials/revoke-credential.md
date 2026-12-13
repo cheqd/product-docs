@@ -21,11 +21,28 @@ When revoking a Credential, issuers can decide whether they want to publish an u
 * true (indicates the issuer wants to publish the updated Status List on ledger)
 * false (indicates the issuer wants to manually publish a Status List update)
 
+Always send this parameter. Verifiers see the change only once the updated Status List is on the ledger.
+
 </details>
+
+You also need to send the type of the Status List that the Credential was issued with:
+
+<details>
+
+<summary>listType (required)</summary>
+
+* BitstringStatusList
+* StatusList2021
+
+</details>
+
+Pass both as query parameters, for example `/credential/revoke?listType=BitstringStatusList&publish=true`.
 
 ## Step 3: Paste the Credential Body or JWT into the API
 
-Paste the Credential Body or JWT into the API below and execute the API to revoke the Credential.
+Paste the Credential Body or JWT into the `credential` field of the API below and execute the API to revoke the Credential. The Credential must have been issued with a `credentialStatus`.
+
+If the Credential is already revoked, the API returns `409` with the code `already_revoked`.
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential/revoke" method="post" %}
 [Broken link](broken-reference)
