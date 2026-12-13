@@ -34,6 +34,9 @@
     },
     {
       "pattern": "^https://gateway.ipfs.io/"
+    },
+    {
+      "pattern": "^https://duckduckgo.com/"
     }
   ],
   "retryOn429": true,
