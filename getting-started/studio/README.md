@@ -20,9 +20,9 @@ Using REST APIs, customers can build cheqd's trust infrastructure into existing 
 
 ## Features
 
-cheqd Studio directly leverages our [Veramo SDK Plugin](https://github.com/cheqd/did-provider-cheqd), making a wide array of features available from launch, including:
+cheqd Studio includes:
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>DIDs and Identity Keys</strong></mark></td><td>Create <code>did:cheqd</code> DIDs for credential issuers and for DID-Linked Resources.</td><td><a href="../../studio/dids/create-did.md">create-did.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Trust Registries</strong></mark></td><td>Create an end-to-end trusted ecosystem, using Trust Chains to build a full Trust Registry.</td><td><a href="../../studio/trust-registries/">trust-registries</a></td></tr><tr><td><mark style="color:blue;"><strong>Payments</strong></mark></td><td>Create commercial models for verifiable credentials, such as verifier-pays-issuer.</td><td><a href="../../studio/payments/">payments</a></td></tr><tr><td><mark style="color:blue;"><strong>Status Lists</strong></mark></td><td>Create status lists, including Bitstring Status List and Token Status List.</td><td><a href="../../studio/status-lists/">status-lists</a></td></tr><tr><td><mark style="color:blue;"><strong>Verifiable Credentials</strong></mark></td><td>Issue any type of credential, including SD-JWT, VCDM and AnonCreds via our partners, including trust registries, status lists and payments.</td><td><a href="../../studio/credentials/">credentials</a></td></tr><tr><td><mark style="color:blue;"><strong>DID-Linked Resources</strong></mark></td><td>Create custom resources for policies, presentation definitions, schemas and visual representations of credentials.</td><td><a href="../../studio/did-linked-resources/">did-linked-resources</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><mark style="color:blue;"><strong>DIDs and Identity Keys</strong></mark></td><td>Create <code>did:cheqd</code> DIDs for credential issuers and for DID-Linked Resources.</td><td><a href="../../studio/dids/create-did.md">create-did.md</a></td></tr><tr><td><mark style="color:blue;"><strong>Trust Registries</strong></mark></td><td>Create an end-to-end trusted ecosystem, using Trust Chains to build a full Trust Registry.</td><td><a href="../../studio/trust-registries/">trust-registries</a></td></tr><tr><td><mark style="color:blue;"><strong>AI Agents</strong></mark></td><td>Give AI agents their own identity, agent card, permissions and spending limits.</td><td><a href="../../studio/agents/">agents</a></td></tr><tr><td><mark style="color:blue;"><strong>Status Lists</strong></mark></td><td>Create status lists, including Bitstring Status List and Token Status List.</td><td><a href="../../studio/status-lists/">status-lists</a></td></tr><tr><td><mark style="color:blue;"><strong>Verifiable Credentials</strong></mark></td><td>Issue and verify VC-JWT and JSON-LD credentials over REST API. For SD-JWT and AnonCreds, use an SDK such as Credo.</td><td><a href="../../studio/credentials/">credentials</a></td></tr><tr><td><mark style="color:blue;"><strong>DID-Linked Resources</strong></mark></td><td>Create custom resources for policies, presentation definitions, schemas and visual representations of credentials.</td><td><a href="../../studio/did-linked-resources/">did-linked-resources</a></td></tr></tbody></table>
 
 ## Understanding the different modes and client choices
 
@@ -30,9 +30,9 @@ With cheqd Studio, there are multiple ways it can be deployed and hosted to supp
 
 ### Option 1: Custodied by cheqd (Custodian Mode)
 
-This mode is the most simple for users, allowing cheqd to custody **both Cosmos AND Identity keys in Veramo KMS.** This means that manages both ledger-writes and signing identity transactions on behalf of the customer.
+This mode is the most simple for users, allowing cheqd to custody **both Cosmos AND Identity keys.** This means that cheqd Studio manages both ledger-writes and signing identity transactions on behalf of the customer.
 
-To ensure this is highly secure, we have deployed an instance of a **Veramo Key Management Store (KMS)** which uses a **Postgress DB** (**TypeOrm)** to store **Cosmos AND identity** **keys** in one encrypted table, so  it cannot be read in plaintext. This design allows us to segment different customers' keys securely and efficiently.
+To ensure this is highly secure, cheqd Studio uses a **Postgres database** to store **Cosmos AND identity** **keys** in one encrypted table, so it cannot be read in plaintext. This design allows us to segment different customers' keys securely and efficiently.
 
 We use similar techniques to Password Managers such as [1Password](https://1password.com/) and [Bitwarden](https://bitwarden.com/) to ensure that even if the database were to be compromised, the keys would remain encrypted and unusable.
 
@@ -48,11 +48,13 @@ Within Custodian mode, we also enable clients to toggle
 
 Clients are able to choose whether to use our default database for storing keys or utilise their own database.&#x20;
 
-By default, `ENABLE_EXTERNAL_DB` is set to off/`false`. To enable external Veramo KMS database, set `ENABLE_EXTERNAL_DB` to `true`, then define below environment variables in `.env` file:
+By default, `ENABLE_EXTERNAL_DB` is set to off/`false`. To enable the external database, set `ENABLE_EXTERNAL_DB` to `true`, then define below environment variables in `.env` file:
 
 1. `EXTERNAL_DB_CONNECTION_URL`: PostgreSQL database connection URL, e.g. `postgres://<user>:<password>@<host>:<port>/<database>`.
-2. `EXTERNAL_DB_ENCRYPTION_KEY`: Secret key used to encrypt the Veramo key-specific database tables. This adds a layer of protection by not storing the database in plaintext.
-3. `EXTERNAL_DB_CERTIFICATE`: Custom CA certificate required to connect to the database (optional).
+2. `EXTERNAL_DB_ENCRYPTION_KEY`: Secret key used to encrypt the key-specific database tables. This adds a layer of protection by not storing the database in plaintext.
+3. `EXTERNAL_DB_CERT`: Custom CA certificate required to connect to the database (optional).
+
+New DIDs, keys and status lists also need the Credo database settings. See [Advanced Configuration Options](advanced.md).
 
 </details>
 
@@ -60,15 +62,15 @@ By default, `ENABLE_EXTERNAL_DB` is set to off/`false`. To enable external Veram
 
 <summary><strong>API Authentication using LogTo</strong></summary>
 
-By default, the application **has API authentication disabled** (which can be changed in configuration). If, however, you'd like to run the app with API authentication features, the following variables need to be configured.
+By default, the application **has API authentication disabled** (which can be changed in configuration). The Docker image runs in production mode and does not start without authentication and an external database, unless you explicitly allow it. If you'd like to run the app with API authentication features, the following variables need to be configured.
 
 We use a self-hosted version of [LogTo](https://logto.io/), which supports OpenID Connect. Theoretically, these values could also be replaced with [LogTo Cloud](http://cloud.logto.io/) or any other OpenID Connect identity provider.
 
-By default, `ENABLE_AUTHENTICATION` is set to off/`false`. To enable external Veramo KMS database, set `ENABLE_AUTHENTICATION` to `true`, then define below environment variables in `.env` file:
+By default, `ENABLE_AUTHENTICATION` is set to off/`false`. To enable authentication, set `ENABLE_AUTHENTICATION` to `true`, then define below environment variables in `.env` file:
 
 1. **Endpoints**
    1. `LOGTO_ENDPOINT`: API endpoint for LogTo server
-   2. `LOGTO_DEFAULT_RESOURCE_URL`: Root of API resources in this application to be guarded. (Default: `http://localhost:3000/api` on localhost.)
+   2. `LOGTO_DEFAULT_RESOURCE_URL`: Root of API resources in this application to be guarded. (Default: `http://localhost:3000/` on localhost.)
    3. `LOGTO_MANAGEMENT_API`: URL of management API for LogTo (default is `https://default.logto.app/api`)
    4. `CORS_ALLOWED_ORIGINS`: CORS allowed origins used in the app
 2. **User-facing APIs**
@@ -81,8 +83,8 @@ By default, `ENABLE_AUTHENTICATION` is set to off/`false`. To enable external Ve
    1. `LOGTO_DEFAULT_ROLE_ID`: LogTo Role ID for the default role to put new users into.
    2. `LOGTO_WEBHOOK_SECRET`: Webhook secret to authenticate incoming webhook requests from LogTo.
 5. **Miscellaneous**
-   1. `DEFAULT_CUSTOMER_ID`: Customer/user in LogTo to use for unauthenticated users
-   2. `COOKIE_SECRET`: Secret for cookie encryption.
+   1. `COOKIE_SECRET`: Secret for cookie encryption.
+   2. `PORTAL_APP_IDS`: LogTo application ID of the portal (a comma-separated list if there is more than one). Required in production mode.
 
 </details>
 
@@ -96,7 +98,11 @@ Full client-managed mode is still in development and we will update this documen
 
 ## Architecture
 
-Under the hood, cheqd Studio leverages our [Veramo SDK Plugin](https://github.com/cheqd/did-provider-cheqd) for its identity functionality. Check out our [guide on supported SDKs](../../sdk/understanding-sdks.md) to understand how cheqd Studio fits together with our other Open Source packages.
+DIDs created in cheqd Studio since 7 December 2026 use [Credo](../../sdk/credo/) for their identity functionality. DIDs created before then stay on our [Veramo SDK Plugin](https://github.com/cheqd/did-provider-cheqd) and keep working. You use the same API for both. Check out our [guide on supported SDKs](../../sdk/understanding-sdks.md) to understand how cheqd Studio fits together with our other Open Source packages.
+
+## Release notes
+
+Each release of the cheqd Studio API, with its changes, is listed in the [cheqd Studio releases on GitHub](https://github.com/cheqd/studio/releases?q=prerelease%3Afalse).
 
 ## Alternative: Use an SDK
 

@@ -26,13 +26,17 @@ Verifiable Accreditations are JSON objects that take the form of the Verifiable 
 
 ## Step 4: Compile the appropriate request format for the API
 
-For each accreditation type, the user will need to use a different request format for the API.&#x20;
+For each accreditation type, the user will need to use a different request format for the API. The `accreditationType` query parameter is required, and is `authorize`, `accredit` or `attest`.&#x20;
+
+The response has the new Accreditation in `accreditation`, and two DID URLs for it in `didUrls`: one for this exact version and one for the latest version. Use a DID URL as the `parentAccreditation` or `rootAuthorization` of the next Accreditation.
 
 ### Verifiable Authorization for Trust Chain
 
 <details>
 
 <summary>Request format for Verifiable Authorization for Trust Chain</summary>
+
+Send this body to `/trust-registry/accreditation/issue?accreditationType=authorize`:
 
 ```json
 {
@@ -62,50 +66,58 @@ For each accreditation type, the user will need to use a different request forma
 
 ```json
 {
-  "@context": [
-    "https://www.w3.org/2018/credentials/v1"
+  "didUrls": [
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e/resources/4e1104f9-2ee9-4bde-adc2-ab8ba72b124a",
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e?resourceName=authorizeAccreditationTest&resourceType=VerifiableAuthorizationForTrustChain"
   ],
-  "type": [
-    "VerifiableCredential",
-    "VerifiableAuthorizationForTrustChain"
-  ],
-  "issuer": {
-    "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
-  },
-  "credentialSubject": {
-    "accreditedFor": [
-      {
-        "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
-        "types": [
-          "VerifiableCredential",
-          "MuseumPassCredential"
-        ]
-      }
+  "accreditation": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1"
     ],
-    "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
-  },
-  "issuanceDate": "2024-10-15T04:06:47.000Z",
-  "termsOfUse": {
-    "type": "TrustFrameworkPolicy",
-    "trustFramework": "https://learn.cheqd.io/governance/start",
-    "trustFrameworkId": "cheqd Governance Framework"
-  },
-  "proof": {
-    "type": "JwtProof2020",
-    "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFjY3JlZGl0ZWRGb3IiOlt7InNjaGVtYUlkIjoiaHR0cHM6Ly9yZXNvbHZlci5jaGVxZC5uZXQvMS4wL2lkZW50aWZpZXJzL2RpZDpjaGVxZDp0ZXN0bmV0OjBhNWI5NGQwLWE0MTctNDhlZC1hNmY1LTRhYmM5ZTk1ODg4ZD9yZXNvdXJjZU5hbWU9TXVzZXVtUGFzc0NyZWRlbnRpYWxTY2hlbWEmcmVzb3VyY2VUeXBlPUpzb25TY2hlbWFWYWxpZGF0b3IyMDE4IiwidHlwZSI6Ik11c2V1bVBhc3NDcmVkZW50aWFsIn1dfSwidGVybXNPZlVzZSI6eyJ0eXBlIjoiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIiwidHJ1c3RGcmFtZXdvcmsiOiJodHRwczovL2xlYXJuLmNoZXFkLmlvL2dvdmVybmFuY2Uvc3RhcnQiLCJ0cnVzdEZyYW1ld29ya0lkIjoiY2hlcWQgR292ZXJuYW5jZSBGcmFtZXdvcmsifX0sInN1YiI6ImRpZDpjaGVxZDp0ZXN0bmV0OjZhZjQxMmQ3LTJmMDQtNGUxMi1hNDI0LWU2NzE5ZGI0ODdhZCIsIm5iZiI6MTcyODk2NTIwNywiaXNzIjoiZGlkOmNoZXFkOnRlc3RuZXQ6YjAwM2RmNmYtZWM4ZS00OGRkLTlhMmItNzAxMWM1Y2YwYTVlIn0.6dKE9-y2Id852onu1_WnD6aJnDtxgFZcjCbCfQ8MT1ACsHY8ox5jiKP4QUJNmhwesLidC99Qa0uyCrUhvHc2Bg"
+    "type": [
+      "VerifiableCredential",
+      "VerifiableAuthorizationForTrustChain"
+    ],
+    "issuer": {
+      "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
+    },
+    "credentialSubject": {
+      "accreditedFor": [
+        {
+          "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
+          "types": [
+            "VerifiableCredential",
+            "MuseumPassCredential"
+          ]
+        }
+      ],
+      "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
+    },
+    "issuanceDate": "2024-10-15T04:06:47.000Z",
+    "termsOfUse": {
+      "type": "TrustFrameworkPolicy",
+      "trustFramework": "https://learn.cheqd.io/governance/start",
+      "trustFrameworkId": "cheqd Governance Framework"
+    },
+    "proof": {
+      "type": "JwtProof2020",
+      "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+    }
   }
 }
 ```
 
 </details>
 
-<table><thead><tr><th width="298">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "json-ld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"trustFramework"</td><td>Yes</td><td>A URL that points to an Ecosystem Governance Framework</td></tr><tr><td>"trustFrameworkId"</td><td>Yes</td><td>The name of the Ecosystem Governance Framework</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
+<table><thead><tr><th width="298">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "jsonld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"trustFramework"</td><td>Yes</td><td>A URL that points to an Ecosystem Governance Framework</td></tr><tr><td>"trustFrameworkId"</td><td>Yes</td><td>The name of the Ecosystem Governance Framework</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
 
 ### Verifiable Accreditation to Accredit
 
 <details>
 
 <summary>Request format for Verifiable Accreditation to Accredit</summary>
+
+Send this body to `/trust-registry/accreditation/issue?accreditationType=accredit`:
 
 ```json
 {
@@ -121,9 +133,9 @@ For each accreditation type, the user will need to use a different request forma
     }
   ],
   "format": "jwt",
-  "accreditationName": "accreditationToAttestTest",
+  "accreditationName": "accreditationToAccreditTest",
   "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
-  "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorisationForTrustChain",
+  "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorizationForTrustChain"
 }
 ```
 
@@ -135,44 +147,50 @@ For each accreditation type, the user will need to use a different request forma
 
 ```json
 {
-  "@context": [
-    "https://www.w3.org/2018/credentials/v1"
+  "didUrls": [
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e/resources/4e1104f9-2ee9-4bde-adc2-ab8ba72b124a",
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e?resourceName=accreditationToAccreditTest&resourceType=VerifiableAccreditationToAccredit"
   ],
-  "type": [
-    "VerifiableCredential",
-    "VerifiableAccreditationToAccredit"
-  ],
-  "issuer": {
-    "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
-  },
-  "credentialSubject": {
-    "accreditedFor": [
-      {
-        "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
-        "types": [
-          "VerifiableCredential",
-          "MuseumPassCredential"
-        ]
-      }
+  "accreditation": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1"
     ],
-    "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
-  },
-  "issuanceDate": "2024-10-15T04:06:47.000Z",
-  "termsOfUse": {
-    "type": "VerifiableAuthorisationForTrustChain",
-    "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
-    "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorisationForTrustChain",
-  },
-  "proof": {
-    "type": "JwtProof2020",
-    "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFjY3JlZGl0ZWRGb3IiOlt7InNjaGVtYUlkIjoiaHR0cHM6Ly9yZXNvbHZlci5jaGVxZC5uZXQvMS4wL2lkZW50aWZpZXJzL2RpZDpjaGVxZDp0ZXN0bmV0OjBhNWI5NGQwLWE0MTctNDhlZC1hNmY1LTRhYmM5ZTk1ODg4ZD9yZXNvdXJjZU5hbWU9TXVzZXVtUGFzc0NyZWRlbnRpYWxTY2hlbWEmcmVzb3VyY2VUeXBlPUpzb25TY2hlbWFWYWxpZGF0b3IyMDE4IiwidHlwZSI6Ik11c2V1bVBhc3NDcmVkZW50aWFsIn1dfSwidGVybXNPZlVzZSI6eyJ0eXBlIjoiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIiwidHJ1c3RGcmFtZXdvcmsiOiJodHRwczovL2xlYXJuLmNoZXFkLmlvL2dvdmVybmFuY2Uvc3RhcnQiLCJ0cnVzdEZyYW1ld29ya0lkIjoiY2hlcWQgR292ZXJuYW5jZSBGcmFtZXdvcmsifX0sInN1YiI6ImRpZDpjaGVxZDp0ZXN0bmV0OjZhZjQxMmQ3LTJmMDQtNGUxMi1hNDI0LWU2NzE5ZGI0ODdhZCIsIm5iZiI6MTcyODk2NTIwNywiaXNzIjoiZGlkOmNoZXFkOnRlc3RuZXQ6YjAwM2RmNmYtZWM4ZS00OGRkLTlhMmItNzAxMWM1Y2YwYTVlIn0.6dKE9-y2Id852onu1_WnD6aJnDtxgFZcjCbCfQ8MT1ACsHY8ox5jiKP4QUJNmhwesLidC99Qa0uyCrUhvHc2Bg"
+    "type": [
+      "VerifiableCredential",
+      "VerifiableAccreditationToAccredit"
+    ],
+    "issuer": {
+      "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
+    },
+    "credentialSubject": {
+      "accreditedFor": [
+        {
+          "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
+          "types": [
+            "VerifiableCredential",
+            "MuseumPassCredential"
+          ]
+        }
+      ],
+      "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
+    },
+    "issuanceDate": "2024-10-15T04:06:47.000Z",
+    "termsOfUse": {
+      "type": "AccreditationPolicy",
+      "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
+      "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorizationForTrustChain"
+    },
+    "proof": {
+      "type": "JwtProof2020",
+      "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+    }
   }
 }
 ```
 
 </details>
 
-<table><thead><tr><th width="299">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "json-ld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"parentAccreditation"</td><td>Yes</td><td>A URL or DID URL of Accreditation of the Issuer  demonstrating capacity to issue this Accreditation.</td></tr><tr><td>"rootAuthorization"</td><td>Yes</td><td>A URL or DID URL of the root authorization governing the ecosystem</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
+<table><thead><tr><th width="299">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "jsonld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"parentAccreditation"</td><td>Yes</td><td>A URL or DID URL of Accreditation of the Issuer  demonstrating capacity to issue this Accreditation.</td></tr><tr><td>"rootAuthorization"</td><td>Yes</td><td>A URL or DID URL of the root authorization governing the ecosystem</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
 
 For a trusted ecosystem, these attestations are required to trace the legitimacy of a credential issuer to a root-of-trust.&#x20;
 
@@ -181,6 +199,8 @@ For a trusted ecosystem, these attestations are required to trace the legitimacy
 <details>
 
 <summary>Request format for Verifiable Accreditation to Attest</summary>
+
+Send this body to `/trust-registry/accreditation/issue?accreditationType=attest`:
 
 ```json
 {
@@ -198,7 +218,7 @@ For a trusted ecosystem, these attestations are required to trace the legitimacy
   "format": "jwt",
   "accreditationName": "accreditationToAttestTest",
   "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
-  "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorizationForTrustChain",
+  "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorizationForTrustChain"
 }
 ```
 
@@ -210,44 +230,50 @@ For a trusted ecosystem, these attestations are required to trace the legitimacy
 
 ```json
 {
-  "@context": [
-    "https://www.w3.org/2018/credentials/v1"
+  "didUrls": [
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e/resources/4e1104f9-2ee9-4bde-adc2-ab8ba72b124a",
+    "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e?resourceName=accreditationToAttestTest&resourceType=VerifiableAccreditationToAttest"
   ],
-  "type": [
-    "VerifiableCredential",
-    "VerifiableAccreditationToAccredit"
-  ],
-  "issuer": {
-    "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
-  },
-  "credentialSubject": {
-    "accreditedFor": [
-      {
-        "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
-        "types": [
-          "VerifiableCredential",
-          "MuseumPassCredential"
-        ]
-      }
+  "accreditation": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1"
     ],
-    "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
-  },
-  "issuanceDate": "2024-10-15T04:06:47.000Z",
-  "termsOfUse": {
-    "type": "VerifiableAuthorisationForTrustChain",
-    "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
-    "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorisationForTrustChain",
-  },
-  "proof": {
-    "type": "JwtProof2020",
-    "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJ2YyI6eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFjY3JlZGl0ZWRGb3IiOlt7InNjaGVtYUlkIjoiaHR0cHM6Ly9yZXNvbHZlci5jaGVxZC5uZXQvMS4wL2lkZW50aWZpZXJzL2RpZDpjaGVxZDp0ZXN0bmV0OjBhNWI5NGQwLWE0MTctNDhlZC1hNmY1LTRhYmM5ZTk1ODg4ZD9yZXNvdXJjZU5hbWU9TXVzZXVtUGFzc0NyZWRlbnRpYWxTY2hlbWEmcmVzb3VyY2VUeXBlPUpzb25TY2hlbWFWYWxpZGF0b3IyMDE4IiwidHlwZSI6Ik11c2V1bVBhc3NDcmVkZW50aWFsIn1dfSwidGVybXNPZlVzZSI6eyJ0eXBlIjoiVmVyaWZpYWJsZUF1dGhvcmlzYXRpb25Gb3JUcnVzdENoYWluIiwidHJ1c3RGcmFtZXdvcmsiOiJodHRwczovL2xlYXJuLmNoZXFkLmlvL2dvdmVybmFuY2Uvc3RhcnQiLCJ0cnVzdEZyYW1ld29ya0lkIjoiY2hlcWQgR292ZXJuYW5jZSBGcmFtZXdvcmsifX0sInN1YiI6ImRpZDpjaGVxZDp0ZXN0bmV0OjZhZjQxMmQ3LTJmMDQtNGUxMi1hNDI0LWU2NzE5ZGI0ODdhZCIsIm5iZiI6MTcyODk2NTIwNywiaXNzIjoiZGlkOmNoZXFkOnRlc3RuZXQ6YjAwM2RmNmYtZWM4ZS00OGRkLTlhMmItNzAxMWM1Y2YwYTVlIn0.6dKE9-y2Id852onu1_WnD6aJnDtxgFZcjCbCfQ8MT1ACsHY8ox5jiKP4QUJNmhwesLidC99Qa0uyCrUhvHc2Bg"
+    "type": [
+      "VerifiableCredential",
+      "VerifiableAccreditationToAttest"
+    ],
+    "issuer": {
+      "id": "did:cheqd:testnet:b003df6f-ec8e-48dd-9a2b-7011c5cf0a5e"
+    },
+    "credentialSubject": {
+      "accreditedFor": [
+        {
+          "schemaId": "https://resolver.cheqd.net/1.0/identifiers/did:cheqd:testnet:0a5b94d0-a417-48ed-a6f5-4abc9e95888d?resourceName=MuseumPassCredentialSchema&resourceType=JsonSchemaValidator2018",
+          "types": [
+            "VerifiableCredential",
+            "MuseumPassCredential"
+          ]
+        }
+      ],
+      "id": "did:cheqd:testnet:6af412d7-2f04-4e12-a424-e6719db487ad"
+    },
+    "issuanceDate": "2024-10-15T04:06:47.000Z",
+    "termsOfUse": {
+      "type": "AccreditationPolicy",
+      "parentAccreditation": "did:cheqd:testnet:15b74787-6e48-4fd5-8020-eab24e990578?resourceName=accreditAccreditation&resourceType=VerifiableAccreditationToAccredit",
+      "rootAuthorization": "did:cheqd:testnet:5RpEg66jhhbmASWPXJRWrA?resourceName=authorizeAccreditation&resourceType=VerifiableAuthorizationForTrustChain"
+    },
+    "proof": {
+      "type": "JwtProof2020",
+      "jwt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+    }
   }
 }
 ```
 
 </details>
 
-<table><thead><tr><th width="299">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "json-ld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"parentAccreditation"</td><td>Yes</td><td>A URL or DID URL of Accreditation of the Issuer  demonstrating capacity to issue this Accreditation.</td></tr><tr><td>"rootAuthorization"</td><td>Yes</td><td>A URL or DID URL of the root authorization governing the ecosystem</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
+<table><thead><tr><th width="299">Request Parameter</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>"issuerDid"</td><td>Yes</td><td>The DID of the Issuer of the Accreditation</td></tr><tr><td>"subjectDid"</td><td>Yes</td><td>The DID of the Recipient of the Accreditation</td></tr><tr><td>"schemas"</td><td>Yes</td><td>A schema or multiple schemas that the recipient is accredited to issue</td></tr><tr><td>"format"</td><td>Optional</td><td>Defaults to "jwt" but may also be "jsonld"</td></tr><tr><td>"accreditationName"</td><td>Yes</td><td>Name of the accreditation which is used for chronological versioning of the accreditation.</td></tr><tr><td>"parentAccreditation"</td><td>Yes</td><td>A URL or DID URL of Accreditation of the Issuer  demonstrating capacity to issue this Accreditation.</td></tr><tr><td>"rootAuthorization"</td><td>Yes</td><td>A URL or DID URL of the root authorization governing the ecosystem</td></tr><tr><td>"credentialStatus"</td><td>Optional</td><td>An object detailing the status information of the Accreditation </td></tr></tbody></table>
 
 For a trusted ecosystem, these attestations are required to trace the legitimacy of a credential issuer to a root-of-trust.&#x20;
 
@@ -300,7 +326,7 @@ For example:
 
 In order to **reference the Verifiable Accreditation at a particular point in time**, the following construction needs to be used:
 
-`did:cheqd:<namespace>:<resourceCollectionId>?resourceName=<resourceName>&resourceType=<resourceType>&resourceVerionTime=<XMLDateTime>`
+`did:cheqd:<namespace>:<resourceCollectionId>?resourceName=<resourceName>&resourceType=<resourceType>&resourceVersionTime=<XMLDateTime>`
 
 For example:
 

@@ -26,12 +26,12 @@ To ensure the AI Agent's credentials are demonstrably verifiable to a root of tr
 For `subjectDid`  use the DID created in Step 1.
 {% endhint %}
 
-An example of the request format is below:
+An example of the request format is below. The `issuerDid` is the DID of the Trusted Issuer, and the `subjectDid` is the DID of the AI Agent:
 
 ```json
 {
-  "issuerDid": "did:cheqd:testnet:0a35d559-00ff-41b6-81ad-f64faa522771", // DID of Trusted Issuer
-  "subjectDid": "did:cheqd:testnet:a7e8bf7c-9d97-4b1e-a7bb-43a6754aafbf", // DID of AI Agent
+  "issuerDid": "did:cheqd:testnet:0a35d559-00ff-41b6-81ad-f64faa522771",
+  "subjectDid": "did:cheqd:testnet:a7e8bf7c-9d97-4b1e-a7bb-43a6754aafbf",
   "attributes": {
       "aiAgentName": "ChatGPT-4 Turbo",
       "aiAgentVersion": "4.0-turbo",
@@ -79,13 +79,13 @@ The table below breaks down what components are required and why they are needed
 | `format`            | No        | Defaults to VC JWT                                                                       |
 | `credentialSchema`  | Yes       | The credential schema matching the attributes of the credential                          |
 | `termsOfUse`        | Yes       | Pointers to the accreditations of the issuer                                             |
-| `type`              | Yes       | Must be `attestationPolicy`                                                              |
+| `type`              | Yes       | Must be `AttestationPolicy`                                                              |
 | parentAccreditation | Yes       | Must point to the accreditation of the Issuer, matching the credential type and schema   |
 | rootAuthorization   | Yes       | Must point to the root authorization that has accredited DIDs higher in the trust chain. |
 
 ## Step 4: Issue Verifiable Credential to AI Agent
 
-Issue the compiled credential using the cheqd studio API enpoint below:
+Issue the compiled credential using the cheqd studio API endpoint below:
 
 {% openapi-operation spec="cheqd-studio-api" path="/credential/issue" method="post" %}
 [OpenAPI cheqd-studio-api](https://raw.githubusercontent.com/cheqd/studio/refs/heads/main/src/static/swagger-api.json)

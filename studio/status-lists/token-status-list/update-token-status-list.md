@@ -58,17 +58,16 @@ Note that each JWT or CWT must be **below \~45kb in size**.
 
 ## Step 2: Encode the updated file
 
-Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Unix systems, you can use the following command input:
+Prepare a file with resource and encode it into `base64, base64url` or `hex`. On Linux, you can use the following command. On macOS, use `base64 -i statusListTokenUPDATED.json` instead:
 
 ```bash
-$ base64 -w 0 resource.json
-<path-to-the-resource-file>
+$ base64 -w 0 statusListTokenUPDATED.json
 ```
 
 Expected output:
 
 ```bash
-$ base64 -w 0 resource.json
+$ base64 -w 0 statusListTokenUPDATED.json
 HfSynOpmBrhgfYguING
 ```
 
@@ -83,7 +82,7 @@ For example:
 ```json
 {
     "data": "HfSynOpmBrhgfYguING",
-    "encoding": "base64url",
+    "encoding": "base64",
     "name": "DegreeCredentialStatus",
     "type": "TokenStatusList"
 }
